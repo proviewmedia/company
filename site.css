@@ -108,3 +108,4 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft
 .shot{width:90%;margin:36px auto -1px}
 }
 .doc{max-width:700px;margin:0 auto;padding:0 22px clamp(50px,6vw,90px)}.doc .date{color:var(--soft);text-align:center;margin-bottom:12px}.doc h2{font-size:26px;margin:40px 0 10px}.doc p,.doc li{font-size:18px;line-height:1.5}.doc p+p{margin-top:12px}.doc ul{margin:12px 0;padding-left:22px}.doc li+li{margin-top:8px}.doc a,.form-note a{color:var(--blue)}.form-note{color:var(--soft);font-size:15px;margin-top:16px}
+.chips a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
