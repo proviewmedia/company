@@ -1,3 +1,9 @@
+/* Old links and bookmarks still say about.html or index.html. Show the short address. */
+(function(){
+  var p = location.pathname, c = p.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+  if(c !== p && /^https?:$/.test(location.protocol)) history.replaceState(null, '', c + location.search + location.hash);
+})();
+
 /* Mobile navigation. The panel is the same markup the desktop bar uses,
    so there is one set of links to keep in sync, not two. */
 (function(){
