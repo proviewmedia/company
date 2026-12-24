@@ -98,3 +98,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft
 @media(prefers-contrast:more){:root{--soft:#1d1d1f}.nav{background:#fff}}
 @media print{.nav{position:static}}
 @media(max-width:360px){.nav .wrap{padding:0 16px}.brand{font-size:16px}.nav a.nav-cta{padding:0 12px;font-size:14px;margin-right:4px}}
+/* Phones: the mockup follows the words, so no tile has a hole in the middle. */
+@media(max-width:760px){
+.tile:has(.mock,.shot){height:auto}
+.mock,.shot{position:static;transform:none;flex:none}
+.mock{width:var(--wm,135%);margin:22px 0 -5% calc((100% - var(--wm,135%))/2)}
+.mock[src*="dardanos"],.mock[src*="ez-shoe"]{margin-top:-22px}
+.mock[src*="repass"]{margin-top:36px;margin-bottom:0}
+.shot{width:90%;margin:36px auto -1px}
+}
