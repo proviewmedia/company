@@ -14,10 +14,6 @@
       "Food and restaurants"
     ],
     [
-      "portraits",
-      "Portraits"
-    ],
-    [
       "property",
       "Property and places"
     ],
@@ -28,6 +24,10 @@
     [
       "maternity",
       "Maternity"
+    ],
+    [
+      "portraits",
+      "Portraits"
     ]
   ]
 }
