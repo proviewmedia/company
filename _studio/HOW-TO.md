@@ -23,7 +23,7 @@ Page blocks, in any order: `statement`, `full`, `band`, `pair`, `facts`, `number
 
 ## Add photos to the gallery
 
-Drop .jpg files into `img/photos/food`, `portraits`, `property`, `family`, or `maternity`, then build. They appear on `/work/photography` in name order, so start the name with a number. The rest of the name is read aloud to people who cannot see the photo, so make it describe the picture: `12-chef-at-the-grill.jpg`. To take one down, delete the file. New types and their titles go in `gallery.json`.
+Drop .jpg files into `img/photos/food`, `portraits`, `property`, `business`, `family`, or `maternity`, then build. They appear on `/work/photography` in name order, so start the name with a number. The rest of the name is read aloud to people who cannot see the photo, so make it describe the picture: `12-chef-at-the-grill.jpg`. To take one down, delete the file. New types and their titles go in `gallery.json`.
 
 ## Add a team member
 

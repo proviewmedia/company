@@ -212,7 +212,7 @@ def tile(p, wide, home=False):
 GAL = load('gallery.json')
 shots_in = {k: sorted((R / 'img/photos' / k).glob('*.jpg')) for k, _ in GAL['groups']}
 total = sum(map(len, shots_in.values()))
-def alt_of(f): return re.sub(r'^\d+-', '', f.stem).replace('-', ' ').capitalize()
+def alt_of(f): return re.sub(r'^\d+[a-z]?-', '', f.stem).replace('-', ' ').capitalize()
 def rows(fs, want=3.0):
     """Split photos into rows of about the same height, keeping their order and never cropping."""
     a = [(lambda s: s[0] / s[1])(size(f)) for f in fs]; best = [(0, 0)]
