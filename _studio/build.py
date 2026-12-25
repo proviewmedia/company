@@ -359,7 +359,6 @@ page('privacy', 'Privacy policy | Proview Studio', 'What Proview Studio collects
 page('terms', 'Terms of use | Proview Studio', 'The terms for using the Proview Studio website.', (S / 'pages/terms.html').read_text(), solid=True)
 page('accessibility', 'Accessibility | Proview Studio', 'How Proview Studio makes its website and client work easier for everyone to use.', (S / 'pages/accessibility.html').read_text(), solid=True)
 # the business card's QR code opens this page. Never rename or remove it.
-page('hi', 'Hi from Proview Studio', 'Nice to meet you. Save our contact, see the work, or start a project.', (S / 'pages/hi.html').read_text(), solid=True, index=False)
 page('404', 'Page not found | Proview Studio', 'That page is not here.', '<section class="top wrap lost"><h1 class="mid">That page moved.</h1><p class="lead">Try one of these instead.</p><div class="more"><a class="btn" href="/">Home</a><a class="go" href="/work/">See the work</a><a class="go" href="/services/">Services</a></div></section>', solid=True, index=False)
 moved('work/peelr', '/work/')
 
@@ -375,6 +374,9 @@ OFFER = {'photo': pic('img/photos/food/04-restaurant-dining-room-with-hanging-li
          'web': card_art(by['thoroughgene-massage'], THIRD),
          'brand': pic('img/work/solrise-branding.webp', 'Solrise branding on a letterhead, notebook, cards, and app icon', THIRD)}
 offer = ''.join(f'<div class="serv"><a href="/services/{slug}" tabindex="-1" aria-hidden="true">{OFFER[k]}</a><h3>{name}</h3><p>{e(sv[slug]["line"])}</p><div class="more"><button class="btn" type="button" data-start="{k}">Get a quote</button><a class="go" href="/services/{slug}" aria-label="Learn more about {name.lower()}">Learn more</a></div></div>' for k, slug, name, _ in MAIN)
+# The page the business card QR code opens. Never rename or remove it.
+hi = ''.join(f'<li><a href="/services/{slug}">{re.sub(chr(32) + 'alt="[^"]*"', ' alt=""', OFFER[k])}<span><b>{name}</b><small>{e(sv[slug]["line"])}</small></span></a></li>' for k, slug, name, _ in MAIN)
+page('hi', 'Hi from Proview Studio', 'Nice to meet you. Save our contact, see the work, or start a project.', (S / 'pages/hi.html').read_text().replace('{{services}}', hi), solid=True, index=False)
 quotes = load('quotes.json')
 quote = ''.join(f'<section class="quote"><div class="wrap"><p>“{e(q["words"])}”</p><small>{e(q["name"])}, {e(q["business"])}</small></div></section>' for q in quotes[:1])
 page('', 'Proview Studio | Photography, websites, and branding', 'Photography, websites, and branding for businesses in Bryan, College Station, and across Texas.',
