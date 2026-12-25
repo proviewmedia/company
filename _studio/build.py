@@ -77,7 +77,7 @@ THIRD = '(max-width:860px) 100vw, 33vw'
 
 # ---------- the page around every page ----------
 def ver(p): return hashlib.md5((R / p).read_bytes()).hexdigest()[:8]
-def page(path, title, desc, body, solid=False, scripts=(), share='img/hero-2.jpg', index=True, ld=''):
+def page(path, title, desc, body, solid=False, scripts=(), share='img/share.jpg', index=True, ld=''):
     """path: '' for home, 'about', 'work/' for a folder's front page, 'work/solrise'."""
     f = R / (path + 'index.html' if path == '' or path.endswith('/') else path + '.html')
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -104,6 +104,7 @@ def page(path, title, desc, body, solid=False, scripts=(), share='img/hero-2.jpg
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE}/{share}">
+{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Proview Studio. We make businesses look their best.">' if share == 'img/share.jpg' else ''}
 <meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DY4F84XLV0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-DY4F84XLV0');</script>
@@ -116,7 +117,7 @@ def page(path, title, desc, body, solid=False, scripts=(), share='img/hero-2.jpg
 {body}
 </main>
 <footer class="foot"><div class="wrap"><b>Proview Studio</b>
-<nav class="cols" aria-label="Footer"><div><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about">About</a><a href="/contact">Contact</a></div><div><a href="/services/commercial-photography">Photography</a><a href="/services/websites">Websites</a><a href="/services/brand">Branding</a><a href="/services/custom-software">Custom software</a></div><div><a href="/industries/">Industries</a><a href="https://www.theinqpress.com">The INQ Press</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>{CALL.format("Call us")}<a href="mailto:{MAIL}">Email us</a><p>Bryan, Texas</p></div></nav></div></footer>
+<nav class="cols" aria-label="Footer"><div><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about">About</a><a href="/contact">Contact</a></div><div><a href="/services/commercial-photography">Photography</a><a href="/services/websites">Websites</a><a href="/services/brand">Branding</a><a href="/services/custom-software">Custom software</a></div><div><a href="/industries/">Industries</a><a href="https://www.theinqpress.com">The INQ Press</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/accessibility">Accessibility</a></div><div>{CALL.format("Call us")}<a href="mailto:{MAIL}">Email us</a><p>Bryan, Texas</p></div></nav></div></footer>
 {js}
 </body>
 </html>
@@ -140,7 +141,7 @@ def moved(old, new):
 # ---------- building blocks a project or service page can use ----------
 pic = lambda s, a='', z=HALF: f'<div class="pic">{img(s, a, sizes=z)}</div>'
 def facts(items, cls='facts'):
-    return f'<section class="wrap {cls}">' + ''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in items) + '</section>'
+    return f'<section class="wrap {cls}">' + ''.join(f'<div><h2>{e(a)}</h2><p>{e(b)}</p></div>' for a, b in items) + '</section>'
 def film(x):
     return f'<figure class="film" data-src="{e(x["embed"])}" data-title="{e(x["title"])}"><div class="pic">{img(x["poster"], sizes=FULL)}<button class="play" type="button" aria-label="{e(x["button"])}: {e(x["title"])}">{TRI if x["button"] in ("Play", "Watch the film") else ""}{e(x["button"])}</button></div><figcaption>{e(x["title"])}</figcaption></figure>'
 def films(b):
@@ -156,7 +157,9 @@ def credit(b):
     return f'<p class="wrap credit">{e(b["text"])} <a href="{e(u)}">{e(t)}</a>{e(b.get("after", ""))}</p>'
 def video(b):
     if not (R / b['file']).exists(): problems.append(f'Video not found: {b["file"]}'); return ''
-    return f'<section class="wrap watch"><div class="vid"><video src="/{b["file"]}" poster="/{b["poster"]}" preload="none" playsinline width="1920" height="1080" aria-label="{e(b["title"])}"></video><button type="button" data-play aria-label="Play {e(b["title"])}">{svg('<path d="M8 5l11 7-11 7z" fill="currentColor"/>')}<span>Watch the video</span></button></div></section>'
+    if not b.get('words'): problems.append(f'{b["file"]}: add "words", a short description for people who cannot see or hear it')
+    told = f'<details class="told"><summary>What the video shows</summary><p>{e(b.get("words", ""))}</p></details>'
+    return f'<section class="wrap watch"><div class="vid"><video src="/{b["file"]}" poster="/{b["poster"]}" preload="none" playsinline width="1920" height="1080" aria-label="{e(b["title"])}"></video><button type="button" data-play aria-label="Play {e(b["title"])}">{svg('<path d="M8 5l11 7-11 7z" fill="currentColor"/>')}<span>Watch the video</span></button></div>{told}</section>'
 BLOCKS = {
     'statement': lambda b: f'<section class="wrap state"><p>{e(b["text"])}</p></section>',
     'full': lambda b: f'<section class="bleed">{img(b["image"], b["alt"], sizes=FULL)}</section>',
@@ -336,7 +339,7 @@ for d in ind:
          + BLOCKS['full']({'image': d['image'], 'alt': d['alt']}) + facts(d['facts']) + f'<section class="wrap also"><h2>More industries.</h2><ul>{others}</ul></section>' + CTA, solid=True, share=d['image'])
 page('industries/', 'Industries | Proview Studio', 'Photography, websites, and branding for six kinds of business.',
      '<section class="top wrap"><h1>Industries.</h1><p class="lead">Six kinds of business we can help.</p></section><section class="wrap"><div class="proj">'
-     + ''.join(f'<a href="/industries/{d["slug"]}">{pic(d["image"], d["alt"])}<div class="meta"><div><h3>{e(d["name"])}</h3><p>{e(d["line"])}</p></div></div></a>' for d in ind) + '</div></section>' + CTA, solid=True)
+     + ''.join(f'<a href="/industries/{d["slug"]}">{pic(d["image"], d["alt"])}<div class="meta"><div><h2>{e(d["name"])}</h2><p>{e(d["line"])}</p></div></div></a>' for d in ind) + '</div></section>' + CTA, solid=True)
 
 # ---------- about, contact, legal, 404 ----------
 team = load('team.json')
@@ -354,6 +357,9 @@ page('contact', 'Contact | Proview Studio', 'Start a project with Proview Studio
      f'<section class="top wrap slim"><h1 class="mid">Let’s talk.</h1><p class="lead">{CALL.format("Call us")}</p></section>' + BOOK, solid=True, scripts=('book',), ld=LD)
 page('privacy', 'Privacy policy | Proview Studio', 'What Proview Studio collects through this website, how it is used, and your choices.', (S / 'pages/privacy.html').read_text(), solid=True)
 page('terms', 'Terms of use | Proview Studio', 'The terms for using the Proview Studio website.', (S / 'pages/terms.html').read_text(), solid=True)
+page('accessibility', 'Accessibility | Proview Studio', 'How Proview Studio makes its website and client work easier for everyone to use.', (S / 'pages/accessibility.html').read_text(), solid=True)
+# the business card's QR code opens this page. Never rename or remove it.
+page('hi', 'Hi from Proview Studio', 'Nice to meet you. Save our contact, see the work, or start a project.', (S / 'pages/hi.html').read_text(), solid=True, index=False)
 page('404', 'Page not found | Proview Studio', 'That page is not here.', '<section class="top wrap lost"><h1 class="mid">That page moved.</h1><p class="lead">Try one of these instead.</p><div class="more"><a class="btn" href="/">Home</a><a class="go" href="/work/">See the work</a><a class="go" href="/services/">Services</a></div></section>', solid=True, index=False)
 moved('work/peelr', '/work/')
 

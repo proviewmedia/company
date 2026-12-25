@@ -37,7 +37,7 @@ a{color:inherit}.nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transit
 .head a,.go{color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-size:17px;white-space:nowrap}.head a:hover{text-decoration:underline}
 .proj{display:grid;grid-template-columns:1fr 1fr;gap:64px 24px}.proj a,.proj article{text-decoration:none;display:block}.wide{grid-column:span 2}
 .pic{position:relative;overflow:hidden;background:var(--pale);aspect-ratio:4/3.1;border-radius:28px}.wide .pic{aspect-ratio:16/8.2}.pic>img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}a:hover .pic>img{transform:scale(1.025)}.pic iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.meta{display:flex;justify-content:space-between;gap:8px 30px;margin-top:18px;align-items:baseline}.meta h3{font-size:var(--t-sub)}.meta p{color:var(--soft);font-size:17px}.meta span{color:var(--soft);white-space:nowrap}.meta p small{font-size:14px;display:block;margin-top:3px}
+.meta{display:flex;justify-content:space-between;gap:8px 30px;margin-top:18px;align-items:baseline}.meta h2,.meta h3{font-size:var(--t-sub);letter-spacing:inherit;line-height:1.2}.meta p{color:var(--soft);font-size:17px}.meta span{color:var(--soft);white-space:nowrap}.meta p small{font-size:14px;display:block;margin-top:3px}
 .pic.sys{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;background:none;gap:14px;border-radius:0}.sys>div{display:grid;place-items:center;overflow:hidden;border-radius:28px}.sys>div:first-child{grid-row:span 2}.sys img{max-width:none}
 .play{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 24px 0 18px;border:0;border-radius:99px;background:#fff;color:var(--ink);font-weight:600}.play:hover{background:#ececf0}
 
@@ -89,7 +89,7 @@ a{color:inherit}.nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transit
 .bleed img{width:100%;height:min(100svh,62vw);object-fit:cover}.band{display:grid;place-items:center;overflow:hidden}.band img{width:min(100%,1720px)}
 section.bleed,section.band{margin-top:84px}.bleed+.bleed{margin-top:20px!important}.state+.bleed,.state+.band{margin-top:0}
 .pair,.films,.two3{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}section.pair,section.two3{margin-top:24px}.films .pic{aspect-ratio:16/9}figure{margin:0}figcaption{margin-top:14px;font-size:17px;color:var(--soft)}.film>.pic>img{transition:none}.wrap>.film>.pic{aspect-ratio:16/8.4}.films>.film>.pic{aspect-ratio:16/9}.two3{margin-top:44px!important}.two3>.film>.pic{aspect-ratio:4/3.1}
-.facts,.list,.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 48px;padding-top:100px}.facts h3,.list h3{font-size:var(--t-sub)}.facts p,.list p{color:var(--soft);font-size:17px;margin-top:8px}.state+.facts,.state+.nums{padding-top:0}
+.facts,.list,.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 48px;padding-top:100px}.facts h2,.list h2{letter-spacing:inherit;line-height:1.2}.facts h2,.list h2{font-size:var(--t-sub)}.facts p,.list p{color:var(--soft);font-size:17px;margin-top:8px}.state+.facts,.state+.nums{padding-top:0}
 .nums b{font-size:var(--t-num);letter-spacing:-.028em;line-height:1;font-weight:600;white-space:nowrap}.nums p{font-size:17px;color:var(--soft);margin-top:10px;max-width:17em}.credit{margin-top:36px;color:var(--soft);font-size:15px}.credit a{display:inline-block;padding:10px 0;text-underline-offset:4px}
 .dark{background:#0a0a0f;color:#f5f5f7;padding:84px 0;margin-top:84px}.dark .lead{color:#a1a1a6}.screen{margin-top:56px;border-radius:28px;overflow:hidden;border:10px solid #26262b}.screen img{width:100%}.try{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.try .lead{margin-bottom:28px}
 .band+.dark{margin-top:0}
@@ -191,3 +191,9 @@ section.bleed,section.band{margin-top:84px}.bleed+.bleed{margin-top:20px!importa
 .logos div:has(img[src*=solrise-branding]){position:relative;overflow:hidden}.logos img[src*=solrise-branding]{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
 @media(min-width:861px){.logos:has(img[src*=solrise-branding]) div{height:min(64vh,37.5vw)}}
 @media(max-width:860px){.logos div:has(img[src*=solrise-branding]){height:75vw}}
+/* Readable text over photos and color (WCAG AA) */
+.slide.photo:after,.case.photo:after{background:linear-gradient(#000b,#0009 84px,#0000 210px,#0000 34%,#0009 62%,#000d)}
+.slide:not(.photo):before,.case.color:before{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0004 84px,#0000 210px,#0000 36%,#0008 66%,#0009)}
+.told{margin-top:18px}.told summary{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);cursor:pointer}.told p{max-width:44em;color:var(--soft);line-height:1.5}
+.hi .more{margin-top:28px}.hipic{margin-top:44px;margin-bottom:84px}.hipic .pic{aspect-ratio:1200/630}
+.slim .lead>a{display:inline-flex;align-items:center;min-height:44px}

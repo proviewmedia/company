@@ -46,3 +46,9 @@ Only real quotes, with permission. The first one shows on the home page.
 - Look and feel, every page: `site.css`
 - Keep Solrise and Repass Connect apart: never next to each other on any page.
 - `video` block: `file` (an .mp4 in `video/`, keep it under about 15 MB), `poster` (the still shown first), `title`.
+
+## Accessibility (always)
+We build to WCAG 2.2 AA. Before publishing: run axe on every page at computer and phone size, measure text over photos (4.5 to 1, or 3 to 1 for large text), and try it with a keyboard. Every picture that matters needs `alt`, every video needs `words`, and headings never skip a level.
+
+## The business card page
+`/hi` is what the QR code on the business card opens. Change what is on it any time (`pages/hi.html`), but never rename or remove it.

@@ -306,6 +306,10 @@
       [
         "Who looks after it later?",
         "You do. We hand over the code, the domain, and every account."
+      ],
+      [
+        "Will everyone be able to use it?",
+        "That is the goal. We build to the WCAG 2.2 AA accessibility guidelines and test before launch."
       ]
     ],
     "blocks": [
