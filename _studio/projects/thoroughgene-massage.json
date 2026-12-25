@@ -1,15 +1,14 @@
 {
   "name": "Thoroughgene Massage",
   "line": "A calm place to land, and to book.",
-  "tag": "Photography and website",
+  "tag": "Website",
   "services": [
-    "photo",
     "web"
   ],
   "order": 30,
   "home": true,
   "size": "half",
-  "description": "Brand photography and a website with booking for Thoroughgene Massage.",
+  "description": "A website with online booking for Thoroughgene Massage.",
   "cover": "img/work/thoroughgene.jpg",
   "cover_alt": "Thoroughgene Massage website",
   "opening": {
@@ -21,15 +20,11 @@
   "blocks": [
     {
       "type": "statement",
-      "text": "Photography, website, and booking, made together so they feel like one thing."
+      "text": "A website and booking, made together so they feel like one thing."
     },
     {
       "type": "facts",
       "items": [
-        [
-          "Photographed",
-          "Brand photography made for the site."
-        ],
         [
           "Bookable",
           "Appointments built into the page."
