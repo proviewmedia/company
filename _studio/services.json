@@ -341,6 +341,7 @@
     "price": "$12,000",
     "price_for": "for a small tool or app",
     "projects": [
+      "marcavo",
       "repass-connect"
     ],
     "questions": [
@@ -360,9 +361,9 @@
     "blocks": [
       {
         "type": "band",
-        "image": "img/work/solrise-guide.jpg",
-        "alt": "Solrise explaining air quality on a phone",
-        "background": "#f8f9fb"
+        "image": "img/work/marcavo-screens.webp",
+        "alt": "Marcavo dashboard on a laptop and client portal on a phone",
+        "background": "#e9e5fd"
       }
     ],
     "form": "software"

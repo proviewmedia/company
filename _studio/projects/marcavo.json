@@ -1,0 +1,64 @@
+{
+  "name": "Marcavo",
+  "line": "Custom software that runs a service business.",
+  "tag": "Custom software",
+  "services": [
+    "soft"
+  ],
+  "order": 55,
+  "home": false,
+  "size": "half",
+  "description": "Marcavo is custom business software by Proview Studio: clients, requests, messages, and payments in one place.",
+  "cover": "img/work/marcavo-screens.webp",
+  "cover_alt": "Marcavo dashboard on a laptop and client portal on a phone",
+  "opening": {
+    "style": "device",
+    "image": "img/work/marcavo-screens.webp",
+    "background": "#e9e5fd"
+  },
+  "card": {
+    "style": "product",
+    "image": "img/work/marcavo-screens.webp",
+    "background": "#e9e5fd"
+  },
+  "links": [
+    [
+      "Visit Marcavo",
+      "https://www.marcavo.com"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "statement",
+      "text": "Clients, projects, messages, and payments in one place."
+    },
+    {
+      "type": "facts",
+      "items": [
+        [
+          "Clients get a portal",
+          "They send requests, see progress, and pay from one page."
+        ],
+        [
+          "You see every job",
+          "New, active, in review, and done, all on one screen."
+        ],
+        [
+          "You get paid",
+          "Invoices go out and get tracked in the same place."
+        ]
+      ]
+    },
+    {
+      "type": "screen",
+      "title": "See what needs you first.",
+      "text": "The day starts with the one job that needs attention.",
+      "image": "img/work/marcavo-dashboard.webp",
+      "alt": "Marcavo overview screen with sample data"
+    },
+    {
+      "type": "statement",
+      "text": "Your business works its own way. We can build the software to match."
+    }
+  ]
+}

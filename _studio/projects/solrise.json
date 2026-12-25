@@ -4,7 +4,8 @@
   "tag": "Branding and website",
   "services": [
     "brand",
-    "web"
+    "web",
+    "soft"
   ],
   "order": 20,
   "home": true,

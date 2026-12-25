@@ -175,3 +175,8 @@ section.bleed,section.band{margin-top:84px}.bleed+.bleed{margin-top:20px!importa
 /* Video with a play button */
 .watch{padding-top:84px}.vid{position:relative;border-radius:22px;overflow:hidden;background:#0b2a6b;aspect-ratio:16/9}.vid video{display:block;width:100%;height:100%;object-fit:cover}.vid button{position:absolute;left:24px;bottom:24px;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px 0 18px;border:0;border-radius:99px;background:#fff;color:#1d1d1f;font:inherit;font-size:17px;font-weight:500;cursor:pointer}.vid button[hidden]{display:none}
 @media(max-width:860px){.watch{padding-top:20px}.vid{border-radius:16px}.vid button{left:12px;bottom:12px;min-height:44px;padding:0 16px 0 12px;font-size:15px}}
+
+/* Work page: fills the last row when it is not full */
+.nextup{align-self:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;background:#f5f5f7;border-radius:22px;padding:30px}.nextup[style*="span 2"]{aspect-ratio:8.17/3}.nextup[style*="span 1"]{aspect-ratio:4/3}.cards .nextup h2{margin:0}.nextup[hidden]{display:none}
+@media(max-width:1000px){.nextup{display:none}}
+@media(max-width:860px){.case.device>img[src*=marcavo],.band img[src*=marcavo]{width:100%;margin-left:0;padding:0 8px}}

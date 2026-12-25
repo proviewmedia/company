@@ -15,7 +15,7 @@ SITE = 'https://www.proviewstudio.com'
 MAIL = 'proviewmediaco@gmail.com'
 CALL = '<a href="tel:+17025271837">{}</a>'  # never show the number itself, only a linked word
 CITIES = ['College Station', 'Houston', 'Austin', 'San Antonio', 'Waco', 'Dallas']
-KINDS = {'photo': 'Photography', 'web': 'Websites', 'brand': 'Branding'}
+KINDS = {'photo': 'Photography', 'web': 'Websites', 'brand': 'Branding', 'soft': 'Software'}
 problems, made = [], []
 
 def svg(d, fill='none'):
@@ -283,9 +283,11 @@ for i, p in enumerate(real):
     page('work/' + p['slug'], f'{p["name"]} | Proview Studio', p['description'], h + blocks(p['blocks'], f'projects/{p["slug"]}.json') + nxt + CTA,
          scripts=('pass',) if any(b.get('type') == 'loyalty-card' for b in p['blocks']) else (), share=p['cover'])
     for old in p.get('old_addresses', []): moved('work/' + old, '/work/' + p['slug'])
+gap = -len(projects) % 3  # empty spots in the last row of three
+nextup = f'<div class="nextup" style="grid-column:span {gap}"><h2>Your project could be next.</h2><a class="btn" href="/contact">Start a project</a></div>' if gap else ''
 filters = '<div class="filter" role="group" aria-label="Show">' + ''.join(f'<button type="button" data-f="{k}" aria-pressed="{str(not k).lower()}">{t}</button>' for k, t in (('', 'All'), *KINDS.items())) + '</div>'
 page('work/', 'Work | Proview Studio', 'Selected photography, websites, and branding by Proview Studio.',
-     f'<section class="top wrap small"><h1>Our work.</h1>{filters}</section><section class="wrap"><div class="cards">{"".join(map(card, projects))}</div><p class="credit" id="count" role="status"></p><p class="credit">Also from the studio: <a href="https://www.marcavo.com">Marcavo</a></p></section>' + CTA, solid=True, scripts=('work',))
+     f'<section class="top wrap small"><h1>Our work.</h1>{filters}</section><section class="wrap"><div class="cards">{"".join(map(card, projects))}{nextup}</div><p class="credit" id="count" role="status"></p></section>' + CTA, solid=True, scripts=('work',))
 
 # ---------- services ----------
 services = load('services.json'); sv = {s['slug']: s for s in services}
@@ -311,7 +313,7 @@ PICS = {'photo': pic('img/photos/food/01-chef-plating-a-dish-on-wood.jpg', 'Chef
 # small picture beside each other service
 THUMB = {'aerial': 'img/hero-2.jpg', 'video': 'img/work/poolside-adventures/01-tower-in-pool.jpg', 'portraits': 'img/photos/portraits/01-professional-portrait-in-an-office.jpg',
          '3d-scenes': 'img/work/lennar-centennial-heights/04-rows-and-common-area.jpg', '360-tours': 'img/photos/property/10-white-kitchen-open-to-a-living-room.jpg',
-         'construction-documentation': 'img/card-property.jpg', 'custom-software': 'img/work/marcavo.jpg', 'digital-products': 'img/work/solrise-hero.jpg', 'print': 'img/inq-logo-white.png'}
+         'construction-documentation': 'img/card-property.jpg', 'custom-software': 'img/work/marcavo-screens.webp', 'digital-products': 'img/work/solrise-hero.jpg', 'print': 'img/inq-logo-white.png'}
 hub = ''
 for k, slug, name, start in MAIN:
     s = sv[slug]
