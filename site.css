@@ -145,6 +145,5 @@ section.bleed,section.band{margin-top:84px}.bleed+.bleed{margin-top:20px!importa
 @media(max-width:860px){.small{padding-top:92px;padding-bottom:20px}.three{grid-template-columns:1fr;gap:44px}.three .pic{aspect-ratio:16/10}.three .more{flex-direction:row}.extra{padding-top:64px;padding-bottom:76px}}
 @media(max-width:640px){.extra ul{grid-template-columns:1fr;gap:16px}.extra a{grid-template-columns:96px 1fr}}
 
-/* Home: We're Proview, one row, heading level with the middle of the text */
-.we .wrap{align-items:center;max-width:1160px}.we p{text-wrap:pretty}
-@media(min-width:861px){.we .wrap{grid-template-columns:auto minmax(0,620px);justify-content:space-between;gap:80px}}
+/* Home: We're Proview, everything centered on the middle of the page */
+.we .wrap{display:flex;flex-direction:column;align-items:center;gap:20px;max-width:800px;text-align:center}.we p{text-wrap:balance}
