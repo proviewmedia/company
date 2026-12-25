@@ -183,3 +183,7 @@ section.bleed,section.band{margin-top:84px}.bleed+.bleed{margin-top:20px!importa
 /* Marcavo screens: sized to sit with the text, not fill the page */
 @media(min-width:861px){.case.device>img[src*=marcavo]{width:min(62vw,860px);margin:0 auto 24px}.device:has(>img[src*=marcavo]) .ctitle{padding-bottom:12px}.band:has(>img[src*=marcavo]){padding:44px 0 28px;border-radius:22px;width:min(calc(100% - 80px),1360px);margin-left:auto;margin-right:auto}.band img[src*=marcavo]{width:min(54vw,740px);margin:0 auto;display:block}.screen:has(>img[src*=marcavo]){max-width:900px;margin-left:auto;margin-right:auto}}
 @media(min-width:861px){.dark:has(img[src*=marcavo]) .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);column-gap:clamp(32px,4vw,56px);align-content:center}.dark:has(img[src*=marcavo]) h2{align-self:end;line-height:1.1}.dark:has(img[src*=marcavo]) .lead{align-self:start}.dark:has(img[src*=marcavo]) .screen{grid-column:2;grid-row:1/3;margin:0;width:100%}}
+/* Next project: room to breathe above and below */
+.next{margin-top:0;padding-top:72px;padding-bottom:88px}.state+.next{margin-top:24px}.next .big{padding:0}.next span{display:block;margin-bottom:14px}.next .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}.next .go{flex:none}
+:not(.state)+.next{margin-top:96px}
+@media(max-width:860px){.next{padding-top:56px;padding-bottom:64px}.next .wrap{flex-direction:column;align-items:flex-start;gap:22px}:not(.state)+.next{margin-top:64px}.state+.next{margin-top:0}}
