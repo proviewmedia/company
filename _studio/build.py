@@ -13,7 +13,7 @@ S = Path(__file__).resolve().parent
 R = S.parent
 SITE = 'https://www.proviewstudio.com'
 MAIL = 'proviewmediaco@gmail.com'
-TEL = '(702) 527-1837'
+CALL = '<a href="tel:+17025271837">{}</a>'  # never show the number itself, only a linked word
 CITIES = ['College Station', 'Houston', 'Austin', 'San Antonio', 'Waco', 'Dallas']
 KINDS = {'photo': 'Photography', 'web': 'Websites', 'brand': 'Branding'}
 problems, made = [], []
@@ -115,7 +115,7 @@ def page(path, title, desc, body, solid=False, scripts=(), share='img/hero-2.jpg
 {body}
 </main>
 <footer class="foot"><div class="wrap"><b>Proview Studio</b>
-<nav class="cols" aria-label="Footer"><div><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about">About</a><a href="/contact">Contact</a></div><div><a href="/services/commercial-photography">Photography</a><a href="/services/websites">Websites</a><a href="/services/brand">Branding</a><a href="/services/custom-software">Custom software</a></div><div><a href="/industries/">Industries</a><a href="https://www.theinqpress.com">The INQ Press</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div><a href="tel:+17025271837">{TEL}</a><a href="mailto:{MAIL}">Email us</a><p>Bryan, Texas</p></div></nav></div></footer>
+<nav class="cols" aria-label="Footer"><div><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about">About</a><a href="/contact">Contact</a></div><div><a href="/services/commercial-photography">Photography</a><a href="/services/websites">Websites</a><a href="/services/brand">Branding</a><a href="/services/custom-software">Custom software</a></div><div><a href="/industries/">Industries</a><a href="https://www.theinqpress.com">The INQ Press</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div>{CALL.format("Call us")}<a href="mailto:{MAIL}">Email us</a><p>Bryan, Texas</p></div></nav></div></footer>
 {js}
 </body>
 </html>
@@ -174,7 +174,7 @@ def blocks(items, where):
         except KeyError as x: problems.append(f'{where}: the "{b["type"]}" block is missing {x}')
     return out
 CTA = '<section class="cta-band"><div class="wrap"><h2>Tell us what you’re making.</h2><a class="btn" href="/contact">Start a project</a></div></section>'
-BOOK = '<section class="book" id="start"><div class="wrap"><div class="pick"><div class="sheet" id="steps"><noscript><h2>Start a project</h2><p>Call ' + TEL + f' or email <a href="mailto:{MAIL}">{MAIL}</a>.</p></noscript></div><aside class="bag" id="bag" aria-label="Your project"></aside></div></div></section>'
+BOOK = '<section class="book" id="start"><div class="wrap"><div class="pick"><div class="sheet" id="steps"><noscript><h2>Start a project</h2><p>' + CALL.format('Call us') + f' or email <a href="mailto:{MAIL}">{MAIL}</a>.</p></noscript></div><aside class="bag" id="bag" aria-label="Your project"></aside></div></div></section>'
 
 # ---------- projects ----------
 projects = []
@@ -327,7 +327,7 @@ page('about', 'About | Proview Studio', 'Proview Studio is a photography, web, a
      + f'<section class="inq"><div class="wrap">{img("img/inq-logo-white.png", "The INQ Press")}<div><h2>Need it printed?</h2><p class="lead">Shirts, hats, signs, and prints come from our sister shop.</p><a class="btn" href="https://www.theinqpress.com">Visit The INQ Press</a></div></div></section>' + CTA)
 LD = '\n<script type="application/ld+json">\n' + json.dumps(load('business.json'), indent=1, ensure_ascii=False) + '\n</script>'
 page('contact', 'Contact | Proview Studio', 'Start a project with Proview Studio. Same business day reply.',
-     f'<section class="top wrap slim"><h1 class="mid">Let’s talk.</h1><p class="lead">Four quick steps, or call <a href="tel:+17025271837">{TEL}</a>.</p></section>' + BOOK, solid=True, scripts=('book',), ld=LD)
+     f'<section class="top wrap slim"><h1 class="mid">Let’s talk.</h1><p class="lead">{CALL.format("Call us")}</p></section>' + BOOK, solid=True, scripts=('book',), ld=LD)
 page('privacy', 'Privacy policy | Proview Studio', 'What Proview Studio collects through this website, how it is used, and your choices.', (S / 'pages/privacy.html').read_text(), solid=True)
 page('terms', 'Terms of use | Proview Studio', 'The terms for using the Proview Studio website.', (S / 'pages/terms.html').read_text(), solid=True)
 page('404', 'Page not found | Proview Studio', 'That page is not here.', '<section class="top wrap lost"><h1 class="mid">That page moved.</h1><p class="lead">Try one of these instead.</p><div class="more"><a class="btn" href="/">Home</a><a class="go" href="/work/">See the work</a><a class="go" href="/services/">Services</a></div></section>', solid=True, index=False)

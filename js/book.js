@@ -4,7 +4,7 @@ const S={photo:'Photography',aerial:'Aerial',video:'Video',portraits:'Portraits'
 const GOALS=[['Look more professional',['brand','web','photo'],3],['Get a new website',['web','photo'],1],['Get new photos',['photo','portraits','video'],1],['Start a new business',['brand','web','print'],2],['Show off a property',['photo','aerial','tour'],2],['Create a logo or brand',['brand','print'],1]];
 let goal=-1,all=false,picked=new Set(),step=0;
 /* The guided steps. Sends to our inbox through FormSubmit. */
-const A={where:'',day:'',time:'',Name:'',Email:'',Phone:'',Business:'',Details:''};let rec=[],done=false,busy=false,oops=false;const TO='proviewmediaco@gmail.com',FAIL=`<div class="oops" role="alert">That did not send. Please call <a href="tel:+17025271837">(702) 527-1837</a> or email <a href="mailto:${TO}">${TO}</a>.</div>`;
+const A={where:'',day:'',time:'',Name:'',Email:'',Phone:'',Business:'',Details:''};let rec=[],done=false,busy=false,oops=false;const TO='proviewmediaco@gmail.com',FAIL=`<div class="oops" role="alert">That did not send. Please <a href="tel:+17025271837">call us</a> or <a href="mailto:${TO}">email us</a>.</div>`;
 const WHERE=['Bryan or College Station','Houston','Austin','San Antonio','Waco','Dallas','Somewhere else'],TIMES=['Morning, 9\u00a0to\u00a012','Afternoon, 12\u00a0to\u00a04','Late day, 4\u00a0to\u00a06'],MAIL='Email me instead';
 /* The next five working days, by name and date, starting tomorrow */
 const DAYS=[];for(let d=new Date();DAYS.length<5;){d.setDate(d.getDate()+1);const off=['12/25','1/1'].includes(d.getMonth()+1+'/'+d.getDate());if(d.getDay()%6&&!off)DAYS.push(d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}).replace(/ (\d+)$/,'\u00a0$1'))}
