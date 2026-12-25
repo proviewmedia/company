@@ -156,3 +156,8 @@ section.bleed,section.band{margin-top:84px}.bleed+.bleed{margin-top:20px!importa
 /* Home: work, then services, same cards as the inner pages */
 .work .head{margin-bottom:28px;align-items:center}#services.work{padding-bottom:84px}
 @media(max-width:860px){.work .head{margin-bottom:20px}#services.work{padding-top:64px;padding-bottom:64px}}
+
+/* Real product pictures (phones and cards cut out of their background) */
+.slide img.m,.case.color .art.prod{position:absolute;top:12vh;right:max(40px,5vw);width:50vw;height:64vh;max-width:none;object-fit:contain;object-position:100% 0}.ink img.m,.case.color .art.prod[src*=repass]{-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000);height:auto;max-height:64vh}
+.pic.cut img{object-fit:contain;padding:7% 9%}.pic.mid3 img{object-position:50% 50%}
+@media(max-width:860px),(max-aspect-ratio:1/1){.slide img.m,.case.color .art.prod{top:92px;right:20px;left:20px;width:calc(100vw - 40px);height:40svh;max-height:none;object-position:50% 50%}.ink img.m,.case.color .art.prod[src*=repass]{height:auto;top:120px}}

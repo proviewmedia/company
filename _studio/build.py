@@ -206,6 +206,7 @@ def card_art(p, z=HALF):
     c = p.get('card', {'style': 'picture', 'image': p['cover']})
     if c['style'] == 'laptop': return f'<div class="pic onlap" style="background:{c["background"]}"><div class="lap">{img(c["image"], p["cover_alt"], sizes=z)}</div></div>'
     if c['style'] == 'logo': return f'<div class="pic mark" style="background:{c["background"]}">{img(c["image"], p["name"] + " logo")}</div>'
+    if c['style'] == 'product': return f'<div class="pic cut" style="background:{c["background"]}">{img(c["image"], p["cover_alt"], sizes=z)}</div>'
     if c['style'] == 'whole': return f'<div class="pic whole" style="background:{c["background"]}">{img(c["image"], p["cover_alt"], sizes=z)}</div>'
     return pic(c['image'], p['cover_alt'], z)
 def card(p, h="h2"):
@@ -271,6 +272,7 @@ for i, p in enumerate(real):
     links = ''.join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in p.get('links', []))
     copy = f'<div class="ctitle"><h1>{e(p["name"])}</h1><p>{e(p["line"])}</p><div class="cl"><span>{e(p["tag"])}</span>{links}</div></div>'
     if o['style'] == 'photo': h = f'<section class="case photo">{img(o["image"], cls="cover", sizes=FULL, eager=True)}{copy}</section>'
+    elif o['style'] == 'product': h = f'<section class="case color" style="background:{o["background"]}">{img(o["image"], p["cover_alt"], cls="art prod", eager=True)}{copy}</section>'
     elif o['style'] == 'logo': h = f'<section class="case color" style="background:{o["background"]}">{img(o["image"], cls="art", eager=True)}{copy}</section>'
     else: h = f'<section class="case device" style="background:{o["background"]}">{copy}{img(o["image"], eager=True)}</section>'
     nxt = f'<section class="next"><div class="wrap"><a class="big" href="/work/{q["slug"]}"><span>Next project</span><b>{e(q["name"])} {NX}</b></a><a class="go" href="/work/">See all work</a></div></section>'
@@ -301,7 +303,7 @@ for s in services:
     page('services/' + s['slug'], s['title'], s['description'], b, solid=True)
 PICS = {'photo': pic('img/photos/food/01-chef-plating-a-dish-on-wood.jpg', 'Chef plating a dish on wood', THIRD),
         'web': pic('img/work/dardanos.jpg', 'Dardano’s Shoes store on a laptop', THIRD),
-        'brand': f'<div class="pic mark" style="background:{by["solrise"]["opening"]["background"]}">{img("img/brand/solrise-logo-white.svg", "Solrise logo")}</div>'}
+        'brand': card_art(by['solrise'], THIRD)}
 # small picture beside each other service
 THUMB = {'aerial': 'img/hero-2.jpg', 'video': 'img/work/poolside-adventures/01-tower-in-pool.jpg', 'portraits': 'img/photos/portraits/01-professional-portrait-in-an-office.jpg',
          '3d-scenes': 'img/work/lennar-centennial-heights/04-rows-and-common-area.jpg', '360-tours': 'img/photos/property/10-white-kitchen-open-to-a-living-room.jpg',
@@ -351,13 +353,13 @@ moved('work/peelr', '/work/')
 H = load('home.json'); slides = ''
 for i, s in enumerate(H['slides']):
     on = ' on' if not i else ''
-    if s['project'] not in by: problems.append(f'home.json: no project called {s["project"]}')
-    if 'logo' in s: slides += f'<div class="slide {s["shape"]}{on}" data-name="{e(s["label"])}" style="background:{s["background"]}">{img(s["logo"], cls="m")}</div>'
-    else: slides += f'<div class="slide photo{on}" data-name="{e(s["label"])}">{img(s["image"], sizes=FULL, eager=not i)}</div>'
+    if s.get('project', 'solrise') not in by: problems.append(f'home.json: no project called {s["project"]}')
+    if 'product' in s: slides += f'<div class="slide {s["shape"]}{on}" data-name="{e(s["label"])}" style="background:{s["background"]}">{img(s["product"], cls="m", eager=True)}</div>'
+    else: slides += f'<div class="slide photo{on}" data-name="{e(s["label"])}">{img(s["image"], sizes=FULL, eager=not i).replace("<img", "<img style=\"object-position:" + s.get("focus", "50% 50%") + "\"", 1)}</div>'
 # different pictures from the project cards above them, so nothing shows twice
 OFFER = {'photo': pic('img/photos/food/04-restaurant-dining-room-with-hanging-lights.jpg', 'Restaurant dining room with hanging lights', THIRD),
          'web': card_art(by['thoroughgene-massage'], THIRD),
-         'brand': f'<div class="pic mark" style="background:#0a0a0f">{img("img/brand/repass-connect-logo.svg", "Repass Connect logo")}</div>'}
+         'brand': f'<div class="pic whole mid3" style="background:#000">{img("img/work/repass-story.jpg", "Repass Connect loyalty card on three phones", sizes=THIRD)}</div>'}
 offer = ''.join(f'<div class="serv"><a href="/services/{slug}" tabindex="-1" aria-hidden="true">{OFFER[k]}</a><h3>{name}</h3><p>{e(sv[slug]["line"])}</p><div class="more"><button class="btn" type="button" data-start="{k}">Get a quote</button><a class="go" href="/services/{slug}" aria-label="Learn more about {name.lower()}">Learn more</a></div></div>' for k, slug, name, _ in MAIN)
 quotes = load('quotes.json')
 quote = ''.join(f'<section class="quote"><div class="wrap"><p>“{e(q["words"])}”</p><small>{e(q["name"])}, {e(q["business"])}</small></div></section>' for q in quotes[:1])

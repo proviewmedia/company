@@ -3,28 +3,32 @@
   "line": "Photography, websites, and branding. Based in Texas.",
   "slides": [
     {
-      "project": "poolside-adventures",
-      "label": "Bloomington Country Club, photography",
-      "image": "img/hero-2.jpg"
+      "label": "Restaurants, photography",
+      "image": "img/photos/food/07-server-carrying-two-plates.jpg",
+      "focus": "42% 50%"
     },
     {
       "project": "solrise",
-      "label": "Solrise, branding",
-      "logo": "img/brand/solrise-mark-white.svg",
+      "label": "Solrise, app and branding",
       "background": "linear-gradient(135deg,#133bcb,#3e8df2 62%,#69bff4)",
-      "shape": "sun"
+      "shape": "sun",
+      "product": "img/work/solrise-phones.webp"
     },
     {
-      "project": "norfolk-view",
-      "label": "Norfolk View, photography and film",
-      "image": "img/hero-3.jpg"
+      "label": "Buildings, photography",
+      "image": "img/photos/business/01-glass-office-building-from-below.jpg"
     },
     {
       "project": "repass-connect",
-      "label": "Repass Connect, branding",
-      "logo": "img/brand/repass-connect-logo.svg",
+      "label": "Repass Connect, loyalty cards and branding",
       "background": "#0a0a0f",
-      "shape": "ink"
+      "shape": "ink",
+      "product": "img/work/repass-cards.webp"
+    },
+    {
+      "label": "Businesses, photography",
+      "image": "img/photos/business/06-bottles-on-a-production-line.jpg",
+      "focus": "58% 50%"
     }
   ]
 }

@@ -17,7 +17,7 @@ The project page, the Work page, its filter, the Next project link, the sitemap,
 - `size`: `wide` or `half`. A half left alone in a row fills it, so there is never a gap.
 - `draft`: `true` keeps it off the site.
 - `opening`: `photo` (full screen picture), `screen` (website on a color), or `logo` (logo on a color).
-- `card`: optional, the small picture on the Work page. `picture`, `laptop` (a website screenshot on a laptop, with a `background` color), `logo` (with a `background`), or `whole` (the full picture, never cropped, with a `background`). Without it, the cover is used.
+- `card`: optional, the small picture on the Work page. `picture`, `laptop` (a website screenshot on a laptop, with a `background` color), `logo` (with a `background`), `product` (a cut-out product picture on a `background`), or `whole` (the full picture, never cropped, with a `background`). Without it, the cover is used.
 - `cover_focus`: optional. Which part of the cover to keep, like `50% 0%` for the top.
 
 Page blocks, in any order: `statement`, `full`, `band`, `pair`, `facts`, `numbers`, `films`, `brand-board`, `screen`, `logos`, `credit`. Look at `solrise.json` for branding, `poolside-adventures.json` for film, and `dardanos.json` for a website.
@@ -41,6 +41,6 @@ Only real quotes, with permission. The first one shows on the home page.
 ## Everything else
 
 - Services, prices, and questions: `services.json`
-- Home headline and slideshow: `home.json`
+- Home headline and slideshow: `home.json` (one restaurant, one building, one business, no run of aerials; `focus` picks what stays in view on phones)
 - Industries: `industries.json`
 - Look and feel, every page: `site.css`

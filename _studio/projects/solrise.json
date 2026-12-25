@@ -31,8 +31,8 @@
     }
   ],
   "opening": {
-    "style": "logo",
-    "image": "img/brand/solrise-mark-white.svg",
+    "style": "product",
+    "image": "img/work/solrise-phones.webp",
     "background": "linear-gradient(135deg,#133bcb,#3e8df2 62%,#69bff4)"
   },
   "links": [
@@ -110,8 +110,8 @@
     }
   ],
   "card": {
-    "style": "logo",
-    "image": "img/brand/solrise-logo-white.svg",
+    "style": "product",
+    "image": "img/work/solrise-phones.webp",
     "background": "linear-gradient(135deg,#133bcb,#3e8df2 62%,#69bff4)"
   }
 }
