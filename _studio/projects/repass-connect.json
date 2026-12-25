@@ -90,5 +90,10 @@
         ]
       ]
     }
-  ]
+  ],
+  "card": {
+    "style": "whole",
+    "image": "img/work/repass.jpg",
+    "background": "#f5f5f7"
+  }
 }

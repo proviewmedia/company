@@ -73,6 +73,7 @@ def img(src, alt='', cls='', sizes='100vw', eager=False, w=None):
     return f'<img{a} src="/{src}"{ss} alt="{e(alt)}"{dim}{load_}>'
 FULL = '(max-width:860px) 180vw, 100vw'
 HALF = '(max-width:860px) 100vw, 50vw'
+THIRD = '(max-width:860px) 100vw, 33vw'
 
 # ---------- the page around every page ----------
 def ver(p): return hashlib.md5((R / p).read_bytes()).hexdigest()[:8]
@@ -200,11 +201,25 @@ def layout(ps):
         if p.get('size') == 'wide': flush(); out.append((p, True))
         else: run.append((p, False))
     flush(); return out
+def card_art(p, z=HALF):
+    """One clean picture for a card: a photo, a website on a laptop, or a logo on a color."""
+    c = p.get('card', {'style': 'picture', 'image': p['cover']})
+    if c['style'] == 'laptop': return f'<div class="pic onlap" style="background:{c["background"]}"><div class="lap">{img(c["image"], p["cover_alt"], sizes=z)}</div></div>'
+    if c['style'] == 'logo': return f'<div class="pic mark" style="background:{c["background"]}">{img(c["image"], p["name"] + " logo")}</div>'
+    if c['style'] == 'whole': return f'<div class="pic whole" style="background:{c["background"]}">{img(c["image"], p["cover_alt"], sizes=z)}</div>'
+    return pic(c['image'], p['cover_alt'], z)
+def card(p):
+    if p.get('gallery'):
+        f = shots_in['food'][0]
+        art, name, line, tag = pic(str(f.relative_to(R)), alt_of(f), THIRD), 'Photography', GAL['line'], f'{total} photos'
+    else: art, name, line, tag = card_art(p, THIRD), p['name'], p['line'], p['tag']
+    return f'<a data-kind="{" ".join(p["services"])}" href="/work/{p["slug"]}">{art}<h2>{e(name)}</h2><p>{e(line)}</p><small>{e(tag)}</small></a>'
 def tile(p, wide, home=False):
     if p.get('gallery'): return photo_tile()
-    if p.get('tiles'):
+    if p.get('tiles') and wide:
         art = '<div class="pic sys">' + ''.join(f'<div style="background:{t["background"]}">{img(t["image"], t["alt"], "scr" if t.get("screen") else "")}</div>' for t in p['tiles']) + '</div>'
-    else: art = pic(p['cover'], p['cover_alt'], '(max-width:860px) 100vw, 95vw' if wide else HALF)
+    elif not wide: art = card_art(p)
+    else: art = pic(p['cover'], p['cover_alt'], '(max-width:860px) 100vw, 95vw')
     if p.get('cover_focus'): art = art.replace('<img', f'<img style="object-position:{e(p["cover_focus"])}"', 1)
     line, src = (p['home_line'], f'<small>{e(p["home_source"])}</small>') if home and p.get('home_line') else (p['line'], '')
     return f'<a{" class=wide" if wide else ""} data-kind="{" ".join(p["services"])}" data-size="{p.get("size", "half")}" href="/work/{p["slug"]}">{art}<div class="meta"><div><h3>{e(p["name"])}</h3><p>{e(line)}{src}</p></div><span>{e(p["tag"])}</span></div></a>'
@@ -264,7 +279,7 @@ for i, p in enumerate(real):
     for old in p.get('old_addresses', []): moved('work/' + old, '/work/' + p['slug'])
 filters = '<div class="filter" role="group" aria-label="Show">' + ''.join(f'<button type="button" data-f="{k}" aria-pressed="{str(not k).lower()}">{t}</button>' for k, t in (('', 'All'), *KINDS.items())) + '</div>'
 page('work/', 'Work | Proview Studio', 'Selected photography, websites, and branding by Proview Studio.',
-     f'<section class="top wrap"><h1>Our work.</h1><p class="lead">Photography, websites, and branding for real businesses.</p>{filters}</section><section class="wrap">{grid(projects)}<p class="credit" id="count" role="status"></p><p class="credit">Also from the studio: <a href="https://www.marcavo.com">Marcavo</a></p></section>' + CTA, solid=True, scripts=('work',))
+     f'<section class="top wrap small"><h1>Our work.</h1>{filters}</section><section class="wrap"><div class="cards">{"".join(map(card, projects))}</div><p class="credit" id="count" role="status"></p><p class="credit">Also from the studio: <a href="https://www.marcavo.com">Marcavo</a></p></section>' + CTA, solid=True, scripts=('work',))
 
 # ---------- services ----------
 services = load('services.json'); sv = {s['slug']: s for s in services}
@@ -284,7 +299,6 @@ for s in services:
     if s.get('questions'): b += '<section class="wrap rel"><h2>Questions.</h2><div class="faq">' + ''.join(f'<details><summary>{e(q)}<i></i></summary><p>{e(a)}</p></details>' for q, a in s['questions']) + '</div></section>'
     b += f'<section class="wrap also"><h2>More services.</h2><ul>{others}</ul></section>' + CTA
     page('services/' + s['slug'], s['title'], s['description'], b, solid=True)
-THIRD = '(max-width:860px) 100vw, 33vw'
 PICS = {'photo': pic('img/photos/food/01-chef-plating-a-dish-on-wood.jpg', 'Chef plating a dish on wood', THIRD),
         'web': pic('img/work/dardanos.jpg', 'Dardano’s Shoes store on a laptop', THIRD),
         'brand': f'<div class="pic mark" style="background:{by["solrise"]["opening"]["background"]}">{img("img/brand/solrise-logo-white.svg", "Solrise logo")}</div>'}

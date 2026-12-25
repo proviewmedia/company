@@ -60,5 +60,9 @@
       "alt": "Dardano’s checkout page on a laptop",
       "background": "#dee1e6"
     }
-  ]
+  ],
+  "card": {
+    "style": "picture",
+    "image": "img/work/dardanos.jpg"
+  }
 }

@@ -35,5 +35,10 @@
         ]
       ]
     }
-  ]
+  ],
+  "card": {
+    "style": "laptop",
+    "image": "img/work/thoroughgene.jpg",
+    "background": "#d9e2d8"
+  }
 }

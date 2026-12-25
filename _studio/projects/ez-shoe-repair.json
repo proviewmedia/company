@@ -50,5 +50,9 @@
       "alt": "EZ Shoe Repair cart on a laptop",
       "background": "#ff924d"
     }
-  ]
+  ],
+  "card": {
+    "style": "picture",
+    "image": "img/work/ez-shoe-repair.jpg"
+  }
 }

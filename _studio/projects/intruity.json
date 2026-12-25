@@ -45,5 +45,10 @@
       ]
     }
   ],
-  "cover_focus": "50% 0%"
+  "cover_focus": "50% 0%",
+  "card": {
+    "style": "laptop",
+    "image": "img/work/intruity.jpg",
+    "background": "#d5deee"
+  }
 }

@@ -108,5 +108,10 @@
       "image": "img/brand/solrise-ipad-trip.webp",
       "alt": "Solrise trip forecast on iPad"
     }
-  ]
+  ],
+  "card": {
+    "style": "logo",
+    "image": "img/brand/solrise-logo-white.svg",
+    "background": "linear-gradient(135deg,#133bcb,#3e8df2 62%,#69bff4)"
+  }
 }

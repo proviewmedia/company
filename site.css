@@ -148,3 +148,9 @@ section.bleed,section.band{margin-top:84px}.bleed+.bleed{margin-top:20px!importa
 /* Home: We're Proview. A horizontal row: heading left, text right, level with each other, row centered on the page */
 .we p{text-wrap:pretty}
 @media(min-width:700px){.we .wrap{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(40px,6vw,88px)}.we h2{flex:none;white-space:nowrap}.we h2+div{flex:0 1 580px}}
+
+/* Work page: even cards, one clean picture each */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px}.cards a{text-decoration:none}.cards .pic{aspect-ratio:4/3;border-radius:22px}.cards h2{font-size:var(--t-sub);letter-spacing:-.02em;line-height:1.2;margin-top:16px}.cards p{font-size:17px;color:var(--soft);margin-top:4px}.cards small{display:block;font-size:14px;color:#6e6e73;margin-top:6px}.cards a:hover h2{color:var(--blue)}.small .filter{margin-top:20px}.cards~.credit{margin-top:30px}.cards~#count:empty{display:none}.wrap:has(>.cards)+.cta-band{margin-top:84px}
+.onlap{display:grid;place-items:center}.lap{position:relative;width:74%;padding:1.6% 1.6% 2%;border-radius:4% 4% 0 0/6% 6% 0 0;background:#111;margin-bottom:3%}.lap:after{content:"";position:absolute;left:-9%;right:-9%;top:100%;height:4.5%;border-radius:0 0 40px 40px/0 0 14px 14px;background:linear-gradient(#d9dadd,#a5a7ac)}.lap img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 0;border-radius:3px}
+@media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:640px){.cards{grid-template-columns:1fr;gap:36px}}
+.pic.whole img{object-fit:contain;object-position:50% 100%}
