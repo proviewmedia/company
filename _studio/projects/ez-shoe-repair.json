@@ -6,7 +6,7 @@
     "web"
   ],
   "order": 60,
-  "home": true,
+  "home": false,
   "size": "half",
   "description": "EZ Shoe Repair, a visual checkout for mail-in shoe repair.",
   "cover": "img/work/ez-shoe-repair-cart.jpg",

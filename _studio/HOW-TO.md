@@ -13,7 +13,7 @@ The project page, the Work page, its filter, the Next project link, the sitemap,
 
 - `services`: any of `photo`, `web`, `brand`. This runs the filter on the Work page.
 - `order`: lower numbers come first. They go up by tens so there is room between.
-- `home`: `true` also shows it on the home page. Keep that to about six or seven.
+- `home`: `true` also shows it on the home page. Keep that to six in total (the photo gallery is one), so the rows stay even.
 - `size`: `wide` or `half`. A half left alone in a row fills it, so there is never a gap.
 - `draft`: `true` keeps it off the site.
 - `opening`: `photo` (full screen picture), `screen` (website on a color), or `logo` (logo on a color).

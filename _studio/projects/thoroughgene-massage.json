@@ -6,7 +6,7 @@
     "web"
   ],
   "order": 30,
-  "home": true,
+  "home": false,
   "size": "half",
   "description": "A website with online booking for Thoroughgene Massage.",
   "cover": "img/work/thoroughgene.jpg",

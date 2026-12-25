@@ -208,12 +208,12 @@ def card_art(p, z=HALF):
     if c['style'] == 'logo': return f'<div class="pic mark" style="background:{c["background"]}">{img(c["image"], p["name"] + " logo")}</div>'
     if c['style'] == 'whole': return f'<div class="pic whole" style="background:{c["background"]}">{img(c["image"], p["cover_alt"], sizes=z)}</div>'
     return pic(c['image'], p['cover_alt'], z)
-def card(p):
+def card(p, h="h2"):
     if p.get('gallery'):
         f = shots_in['food'][0]
         art, name, line, tag = pic(str(f.relative_to(R)), alt_of(f), THIRD), 'Photography', GAL['line'], f'{total} photos'
     else: art, name, line, tag = card_art(p, THIRD), p['name'], p['line'], p['tag']
-    return f'<a data-kind="{" ".join(p["services"])}" href="/work/{p["slug"]}">{art}<h2>{e(name)}</h2><p>{e(line)}</p><small>{e(tag)}</small></a>'
+    return f'<a data-kind="{" ".join(p["services"])}" href="/work/{p["slug"]}">{art}<{h}>{e(name)}</{h}><p>{e(line)}</p><small>{e(tag)}</small></a>'
 def tile(p, wide, home=False):
     if p.get('gallery'): return photo_tile()
     if p.get('tiles') and wide:
@@ -354,15 +354,18 @@ for i, s in enumerate(H['slides']):
     if s['project'] not in by: problems.append(f'home.json: no project called {s["project"]}')
     if 'logo' in s: slides += f'<div class="slide {s["shape"]}{on}" data-name="{e(s["label"])}" style="background:{s["background"]}">{img(s["logo"], cls="m")}</div>'
     else: slides += f'<div class="slide photo{on}" data-name="{e(s["label"])}">{img(s["image"], sizes=FULL, eager=not i)}</div>'
-G = by['solrise']['opening']['background']
+# different pictures from the project cards above them, so nothing shows twice
+OFFER = {'photo': pic('img/photos/food/04-restaurant-dining-room-with-hanging-lights.jpg', 'Restaurant dining room with hanging lights', THIRD),
+         'web': card_art(by['thoroughgene-massage'], THIRD),
+         'brand': f'<div class="pic mark" style="background:#0a0a0f">{img("img/brand/repass-connect-logo.svg", "Repass Connect logo")}</div>'}
+offer = ''.join(f'<div class="serv"><a href="/services/{slug}" tabindex="-1" aria-hidden="true">{OFFER[k]}</a><h3>{name}</h3><p>{e(sv[slug]["line"])}</p><div class="more"><button class="btn" type="button" data-start="{k}">Get a quote</button><a class="go" href="/services/{slug}" aria-label="Learn more about {name.lower()}">Learn more</a></div></div>' for k, slug, name, _ in MAIN)
 quotes = load('quotes.json')
 quote = ''.join(f'<section class="quote"><div class="wrap"><p>“{e(q["words"])}”</p><small>{e(q["name"])}, {e(q["business"])}</small></div></section>' for q in quotes[:1])
 page('', 'Proview Studio | Photography, websites, and branding', 'Photography, websites, and branding for businesses in Bryan, College Station, and across Texas.',
      f'''<section class="hero" aria-label="Our work">{slides}
 <div class="say"><div class="wrap"><h1>{e(H["headline"])}</h1><p class="sub">{e(H["line"])}</p><div class="ctrl"><a class="btn" href="#start">Start a project</a><a href="#work">See the work</a><span class="now" id="now"></span><div class="pair"><button type="button" id="hold" aria-label="Pause slideshow"></button><button type="button" id="next" aria-label="Next project">{NX}</button></div></div></div></div></section>
-<section class="work" id="work"><div class="wrap"><div class="head"><h2>Our work.</h2><a href="/work/">See all projects</a></div>{grid([p for p in projects if p.get("home")], True)}</div></section>
-<section class="do" id="services" aria-label="What we do"><div class="bg on" data-w="photo">{img("img/work/poolside-adventures/02-club-aerial.jpg", cls="f")}</div><div class="bg" data-w="web">{img("img/work/dardanos.jpg", cls="f")}</div><div class="bg" data-w="brand" style="background:{G}">{img("img/brand/solrise-mark-white.svg", cls="sunbig")}</div>
-<div class="wrap">''' + ''.join(f'<button class="word" type="button" data-w="{k}">{n}.</button>' for k, _, n, _ in MAIN) + f'''<div class="info" id="info" aria-live="polite"></div></div></section>
+<section class="work" id="work"><div class="wrap"><div class="head"><h2>Our work.</h2><a href="/work/">See all projects</a></div><div class="cards">{"".join(card(p, "h3") for p in projects if p.get("home"))}</div></div></section>
+<section class="work" id="services"><div class="wrap"><div class="head"><h2>What we do.</h2><a href="/services/">All services</a></div><div class="three">{offer}</div></div></section>
 {quote}<section class="we{"" if quote else " solo"}" id="about"><div class="wrap"><h2>We’re Proview.</h2><div><p>We photograph it, design it, and build it. One team, from the first photo to the finished website.</p><p>We’re based in Bryan and work in College Station, Houston, Austin, San Antonio, Waco, and Dallas.</p><a class="go" href="/about">About us</a></div></div></section>
 {BOOK}''', scripts=('home', 'book'), ld=LD)
 
