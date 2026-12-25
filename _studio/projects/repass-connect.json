@@ -1,0 +1,94 @@
+{
+  "name": "Repass Connect",
+  "line": "The loyalty card nobody has to stamp.",
+  "tag": "Branding and website",
+  "services": [
+    "brand",
+    "web"
+  ],
+  "order": 50,
+  "home": true,
+  "size": "half",
+  "description": "Repass Connect, digital loyalty cards for local shops, designed and built by Proview Studio.",
+  "cover": "img/work/repass.jpg",
+  "cover_alt": "Repass Connect loyalty cards on a phone",
+  "opening": {
+    "style": "logo",
+    "image": "img/brand/repass-connect-logo.svg",
+    "background": "#0a0a0f"
+  },
+  "links": [
+    [
+      "Visit Repass Connect",
+      "https://repassconnect.com"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "statement",
+      "text": "One bold letter, clear at any size."
+    },
+    {
+      "type": "brand-board",
+      "logo": {
+        "image": "img/brand/repass-connect-logo.svg",
+        "alt": "Repass Connect logo",
+        "background": "#0a0a0f",
+        "light": true
+      },
+      "mark": {
+        "image": "img/brand/repass-mark.png",
+        "alt": "Repass Connect mark",
+        "background": "#f5f5f7"
+      },
+      "second": {
+        "image": "img/brand/repass-connect-logo.svg",
+        "background": "#4f46e5",
+        "label": "On color",
+        "light": true
+      },
+      "colors": [
+        [
+          "Black",
+          "#0A0A0F",
+          true
+        ],
+        [
+          "Indigo",
+          "#4F46E5",
+          true
+        ],
+        [
+          "Mist",
+          "#F6F6F8",
+          false
+        ]
+      ],
+      "icon": "img/brand/repass-mark.png",
+      "in_use": {
+        "image": "img/work/repass.jpg",
+        "alt": "Repass Connect loyalty cards on a phone"
+      }
+    },
+    {
+      "type": "loyalty-card"
+    },
+    {
+      "type": "facts",
+      "items": [
+        [
+          "Lives in the phone",
+          "Cards sit in Apple Wallet and Google Wallet."
+        ],
+        [
+          "The register does it",
+          "A sale adds the stamp by itself."
+        ],
+        [
+          "They hear about it",
+          "The lock screen says when a reward is ready."
+        ]
+      ]
+    }
+  ]
+}

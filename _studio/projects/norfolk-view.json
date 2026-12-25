@@ -1,0 +1,66 @@
+{
+  "name": "Norfolk View",
+  "line": "Townhomes you can see before you drive out.",
+  "tag": "Photography, film, and 3D",
+  "services": [
+    "photo"
+  ],
+  "order": 70,
+  "home": true,
+  "size": "wide",
+  "description": "Film, a 3D scene, a 360 tour, and aerial photos of the Norfolk View townhomes.",
+  "cover": "img/work/lennar-centennial-heights/01-community-aerial.jpg",
+  "cover_alt": "Rows of townhomes from the air",
+  "opening": {
+    "style": "photo",
+    "image": "img/hero-3.jpg"
+  },
+  "links": [],
+  "old_addresses": [
+    "lennar-centennial-heights"
+  ],
+  "blocks": [
+    {
+      "type": "statement",
+      "text": "Film, 3D, 360, and stills. Every way to see a place without being there."
+    },
+    {
+      "type": "films",
+      "items": [
+        {
+          "title": "The film",
+          "button": "Watch the film",
+          "embed": "https://www.youtube.com/embed/o5HkQh1IwJE?rel=0&autoplay=1",
+          "poster": "img/work/lennar-centennial-heights/01-community-aerial.jpg"
+        }
+      ]
+    },
+    {
+      "type": "films",
+      "items": [
+        {
+          "title": "Outside, in 3D. Drag to move around.",
+          "button": "Open in 3D",
+          "embed": "https://lumalabs.ai/embed/81b5667e-75ab-4c39-a41c-a99aed660f47?mode=sparkles&background=%23ffffff&color=%23000000&showTitle=false&loadBg=true&logoPosition=bottom-left&infoPosition=bottom-right&showMenu=false",
+          "poster": "img/work/lennar-centennial-heights/04-rows-and-common-area.jpg"
+        },
+        {
+          "title": "Inside, in 360. Drag to look around.",
+          "button": "Walk inside",
+          "embed": "https://kuula.co/share/collection/7Zf4R?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1",
+          "poster": "img/work/lennar-centennial-heights/02-block-and-park.jpg"
+        }
+      ]
+    },
+    {
+      "type": "full",
+      "image": "img/work/lennar-centennial-heights/03-mountain-view.jpg",
+      "alt": "Townhomes with mountains behind them"
+    },
+    {
+      "type": "full",
+      "image": "img/work/lennar-centennial-heights/06-front-elevation.jpg",
+      "alt": "Front of the townhomes and their gardens"
+    }
+  ]
+}

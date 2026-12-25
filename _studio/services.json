@@ -1,0 +1,493 @@
+[
+  {
+    "slug": "commercial-photography",
+    "name": "Photography",
+    "line": "Your real business, at its best.",
+    "description": "Commercial photography, video, and aerial for businesses in Bryan, College Station, and across Texas.",
+    "title": "Commercial Photography | Proview Studio",
+    "facts": [
+      [
+        "Your place, your people",
+        "Shot on site, on a normal working day."
+      ],
+      [
+        "Ready to use",
+        "Edited and sized for web, print, and social."
+      ],
+      [
+        "Yours",
+        "Use the images anywhere, for as long as you like."
+      ]
+    ],
+    "price": "$1,200",
+    "price_for": "for a half day shoot",
+    "projects": [
+      "norfolk-view",
+      "poolside-adventures"
+    ],
+    "questions": [
+      [
+        "Will you get in the way?",
+        "No. We plan around your day and follow your site rules."
+      ],
+      [
+        "Do people have to be in the photos?",
+        "Only if they agree to it."
+      ],
+      [
+        "How many photos do we get?",
+        "It depends on the shoot. A full day usually covers a website and print."
+      ]
+    ],
+    "blocks": [
+      {
+        "type": "full",
+        "image": "img/hero-2.jpg",
+        "alt": "Country club and golf course from the air"
+      }
+    ],
+    "form": "photo"
+  },
+  {
+    "slug": "aerial",
+    "name": "Aerial",
+    "line": "The view that explains the place.",
+    "description": "The view that explains the place.",
+    "title": "Aerial Photography | Proview Studio",
+    "facts": [
+      [
+        "Licensed",
+        "Flown under FAA Part 107."
+      ],
+      [
+        "Cleared first",
+        "We file the airspace request for your address."
+      ],
+      [
+        "Photo and video",
+        "Both from the same flight."
+      ]
+    ],
+    "price": "$650",
+    "price_for": "for one location",
+    "projects": [
+      "poolside-adventures",
+      "norfolk-view"
+    ],
+    "questions": [],
+    "blocks": [
+      {
+        "type": "full",
+        "image": "img/hero-3.jpg",
+        "alt": "Townhomes and a playground from the air"
+      }
+    ],
+    "form": "aerial"
+  },
+  {
+    "slug": "video",
+    "name": "Video",
+    "line": "Your story, kept short.",
+    "description": "Your story, kept short.",
+    "title": "Video Production | Proview Studio",
+    "facts": [
+      [
+        "Brand films",
+        "What you do and why it matters."
+      ],
+      [
+        "Walkthroughs",
+        "Show the place before the visit."
+      ],
+      [
+        "Short cuts",
+        "Edits sized for social and ads."
+      ]
+    ],
+    "price": "$3,500",
+    "price_for": "for a short film",
+    "projects": [
+      "norfolk-view",
+      "poolside-adventures"
+    ],
+    "questions": [],
+    "blocks": [
+      {
+        "type": "films",
+        "items": [
+          {
+            "title": "The film",
+            "button": "Watch the film",
+            "embed": "https://www.youtube.com/embed/o5HkQh1IwJE?rel=0&autoplay=1",
+            "poster": "img/work/lennar-centennial-heights/01-community-aerial.jpg"
+          }
+        ]
+      }
+    ],
+    "form": "video"
+  },
+  {
+    "slug": "portraits",
+    "name": "Portraits",
+    "line": "Your team, in your own space.",
+    "description": "Your team, in your own space.",
+    "title": "Business Portraits | Proview Studio",
+    "facts": [
+      [
+        "On site",
+        "No studio trip for anyone."
+      ],
+      [
+        "Matched",
+        "Everyone lit and framed the same way."
+      ],
+      [
+        "Retouched",
+        "Natural, and ready for web and print."
+      ]
+    ],
+    "price": "$850",
+    "price_for": "for a small team",
+    "projects": [],
+    "questions": [],
+    "blocks": [],
+    "form": "portraits"
+  },
+  {
+    "slug": "3d-scenes",
+    "name": "3D scenes",
+    "line": "Let people look around before they visit.",
+    "description": "Let people look around before they visit.",
+    "title": "Interactive 3D Scenes | Proview Studio",
+    "facts": [
+      [
+        "Drag to explore",
+        "Runs in the browser, with no app."
+      ],
+      [
+        "On your site",
+        "Installed on the page you already have."
+      ],
+      [
+        "From the air",
+        "Built from a drone capture of the real place."
+      ]
+    ],
+    "price": "$1,200",
+    "price_for": "for one property",
+    "projects": [
+      "norfolk-view"
+    ],
+    "questions": [],
+    "blocks": [
+      {
+        "type": "films",
+        "items": [
+          {
+            "title": "Outside, in 3D. Drag to move around.",
+            "button": "Open in 3D",
+            "embed": "https://lumalabs.ai/embed/81b5667e-75ab-4c39-a41c-a99aed660f47?mode=sparkles&background=%23ffffff&color=%23000000&showTitle=false&loadBg=true&logoPosition=bottom-left&infoPosition=bottom-right&showMenu=false",
+            "poster": "img/work/lennar-centennial-heights/04-rows-and-common-area.jpg"
+          }
+        ]
+      }
+    ],
+    "form": "tour"
+  },
+  {
+    "slug": "360-tours",
+    "name": "360 tours",
+    "line": "Walk the rooms from anywhere.",
+    "description": "Walk the rooms from anywhere.",
+    "title": "360 Interior Tours | Proview Studio",
+    "facts": [
+      [
+        "Room by room",
+        "Visitors go where they want."
+      ],
+      [
+        "Any device",
+        "Phone, tablet, or computer."
+      ],
+      [
+        "Always open",
+        "People can visit after hours."
+      ]
+    ],
+    "price": "$600",
+    "price_for": "added to another shoot",
+    "projects": [
+      "norfolk-view"
+    ],
+    "questions": [],
+    "blocks": [
+      {
+        "type": "films",
+        "items": [
+          {
+            "title": "Inside, in 360. Drag to look around.",
+            "button": "Walk inside",
+            "embed": "https://kuula.co/share/collection/7Zf4R?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1",
+            "poster": "img/work/lennar-centennial-heights/02-block-and-park.jpg"
+          }
+        ]
+      }
+    ],
+    "form": "tour"
+  },
+  {
+    "slug": "construction-documentation",
+    "name": "Construction documentation",
+    "line": "Your build, from the ground up.",
+    "description": "Construction progress photos, overhead images, and 3D models from repeat drone visits, across Texas.",
+    "title": "Construction Documentation | Proview Studio",
+    "facts": [
+      [
+        "Progress",
+        "The same views, visit after visit."
+      ],
+      [
+        "Top down",
+        "A clear overhead image of the site."
+      ],
+      [
+        "3D model",
+        "See the shape of the job."
+      ]
+    ],
+    "price": "$800",
+    "price_for": "per visit",
+    "projects": [],
+    "questions": [],
+    "blocks": [
+      {
+        "type": "full",
+        "image": "img/card-property.jpg",
+        "alt": "Building frame going up, seen from above"
+      }
+    ],
+    "form": "build"
+  },
+  {
+    "slug": "websites",
+    "name": "Web design",
+    "line": "Fast, clear, and yours.",
+    "description": "Custom websites and online stores for businesses in Bryan, College Station, and across Texas.",
+    "title": "Web Design | Proview Studio",
+    "facts": [
+      [
+        "Made for you",
+        "No templates and no page builders."
+      ],
+      [
+        "Phone first",
+        "Quick to load and easy to read anywhere."
+      ],
+      [
+        "You own it",
+        "The code, the domain, and every account."
+      ]
+    ],
+    "price": "$1,500",
+    "price_for": "for a simple site",
+    "projects": [
+      "dardanos",
+      "ez-shoe-repair"
+    ],
+    "questions": [
+      [
+        "How long does it take?",
+        "Most sites take four to eight weeks."
+      ],
+      [
+        "Can you write the words?",
+        "Yes. We draft it and you approve it."
+      ],
+      [
+        "Who looks after it later?",
+        "You do. We hand over the code, the domain, and every account."
+      ]
+    ],
+    "blocks": [
+      {
+        "type": "band",
+        "image": "img/work/dardanos.jpg",
+        "alt": "Dardano’s Shoes store on a laptop",
+        "background": "#dee1e6"
+      }
+    ],
+    "form": "web"
+  },
+  {
+    "slug": "custom-software",
+    "name": "Custom software",
+    "line": "Built around how you work.",
+    "description": "Custom apps, portals, and internal tools, designed and built by one studio.",
+    "title": "Custom Software | Proview Studio",
+    "facts": [
+      [
+        "Apps",
+        "For iPhone and the web, from idea to launch."
+      ],
+      [
+        "Portals and tools",
+        "Intake, scheduling, invoicing, and dashboards."
+      ],
+      [
+        "Connected",
+        "Works with what you already use, where it can."
+      ]
+    ],
+    "price": "$12,000",
+    "price_for": "for a small tool or app",
+    "projects": [
+      "solrise",
+      "repass-connect"
+    ],
+    "questions": [
+      [
+        "Should we just buy something?",
+        "Sometimes. If a product already fits, we will tell you."
+      ],
+      [
+        "Who owns the code?",
+        "You do, in full."
+      ],
+      [
+        "What happens after launch?",
+        "We hand it to your team, with clear notes."
+      ]
+    ],
+    "blocks": [
+      {
+        "type": "band",
+        "image": "img/work/solrise-guide.jpg",
+        "alt": "Solrise explaining air quality on a phone",
+        "background": "#f8f9fb"
+      }
+    ],
+    "form": "software"
+  },
+  {
+    "slug": "digital-products",
+    "name": "Apps and products",
+    "line": "From an idea to the App Store.",
+    "description": "From an idea to the App Store.",
+    "title": "Apps and Digital Products | Proview Studio",
+    "facts": [
+      [
+        "Design",
+        "Flows and screens people understand."
+      ],
+      [
+        "Build",
+        "iPhone, web, and the server behind them."
+      ],
+      [
+        "Launch",
+        "Store listing, website, and updates."
+      ]
+    ],
+    "price": "$12,000",
+    "price_for": "for a first version",
+    "projects": [
+      "solrise"
+    ],
+    "questions": [],
+    "blocks": [
+      {
+        "type": "band",
+        "image": "img/work/solrise-trip.jpg",
+        "alt": "Solrise trip forecast on two phones",
+        "background": "#f8f9fb"
+      }
+    ],
+    "form": "software"
+  },
+  {
+    "slug": "brand",
+    "name": "Brand and graphic design",
+    "line": "One look, everywhere it lands.",
+    "description": "Logos, identity, print, and apparel graphics.",
+    "title": "Brand and Graphic Design | Proview Studio",
+    "facts": [
+      [
+        "Identity",
+        "Logo, type, color, and a short guide to use them."
+      ],
+      [
+        "Print",
+        "Decks, signs, menus, and trade show pieces."
+      ],
+      [
+        "Apparel",
+        "Shirt and hat graphics, ready for the press."
+      ]
+    ],
+    "price": "$3,500",
+    "price_for": "for a logo and full identity",
+    "projects": [
+      "solrise",
+      "repass-connect"
+    ],
+    "questions": [
+      [
+        "Do we get the source files?",
+        "Yes, every one."
+      ],
+      [
+        "Can you refresh what we have?",
+        "Often that is the better answer."
+      ],
+      [
+        "Can you print it too?",
+        "Yes, through our sister shop, The INQ Press."
+      ]
+    ],
+    "blocks": [
+      {
+        "type": "logos",
+        "items": [
+          [
+            "img/brand/solrise-logo-white.svg",
+            "Solrise logo",
+            "linear-gradient(135deg,#133bcb,#3e8df2 62%,#69bff4)"
+          ],
+          [
+            "img/brand/repass-connect-logo.svg",
+            "Repass Connect logo",
+            "#0a0a0f"
+          ]
+        ]
+      }
+    ],
+    "form": "brand"
+  },
+  {
+    "slug": "print",
+    "name": "Print design",
+    "line": "It matches the website, because we made both.",
+    "description": "It matches the website, because we made both.",
+    "title": "Print Design | Proview Studio",
+    "facts": [
+      [
+        "Decks and sheets",
+        "For sales, suppliers, and leave-behinds."
+      ],
+      [
+        "Trade shows",
+        "Booth graphics, banners, and handouts."
+      ],
+      [
+        "Print ready",
+        "Right size, right color, right file."
+      ]
+    ],
+    "price": "$600",
+    "price_for": "per piece",
+    "projects": [],
+    "questions": [],
+    "blocks": [],
+    "form": "print"
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "name": "Solrise",
+  "line": "A weather brand, from the logo to the app.",
+  "tag": "Branding and website",
+  "services": [
+    "brand",
+    "web"
+  ],
+  "order": 40,
+  "home": true,
+  "size": "wide",
+  "description": "Solrise Weather, an iPhone app and website designed and built by Proview Studio.",
+  "cover": "img/work/solrise-hero.jpg",
+  "cover_alt": "Solrise app on three phones",
+  "tiles": [
+    {
+      "image": "img/brand/solrise-logo-white.svg",
+      "alt": "Solrise logo",
+      "background": "linear-gradient(135deg,#133bcb,#3e8df2 62%,#69bff4)"
+    },
+    {
+      "image": "img/brand/solrise-mark-white.svg",
+      "alt": "",
+      "background": "#ff8a3d"
+    },
+    {
+      "image": "img/brand/solrise-screen.jpg",
+      "alt": "Solrise app",
+      "background": "#101a33",
+      "screen": true
+    }
+  ],
+  "opening": {
+    "style": "logo",
+    "image": "img/brand/solrise-mark-white.svg",
+    "background": "linear-gradient(135deg,#133bcb,#3e8df2 62%,#69bff4)"
+  },
+  "links": [
+    [
+      "Visit the site",
+      "https://solriseweather.app"
+    ],
+    [
+      "See it on the App Store",
+      "https://apps.apple.com/us/app/solrise-weather/id6820342378"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "statement",
+      "text": "A sunrise you can recognize at the size of a fingernail."
+    },
+    {
+      "type": "brand-board",
+      "logo": {
+        "image": "img/brand/solrise-logo-white.svg",
+        "alt": "Solrise logo",
+        "background": "linear-gradient(135deg,#133bcb,#3e8df2 62%,#69bff4)",
+        "light": true
+      },
+      "mark": {
+        "image": "img/brand/solrise-mark-orange.svg",
+        "alt": "Solrise sun mark",
+        "background": "#fff4ec"
+      },
+      "second": {
+        "image": "img/brand/solrise-logo-dark.svg",
+        "background": "#f5f5f7",
+        "label": "On light"
+      },
+      "colors": [
+        [
+          "Orange",
+          "#FF8A3D",
+          false
+        ],
+        [
+          "Blue",
+          "#133BCB",
+          true
+        ],
+        [
+          "Ink",
+          "#231F20",
+          true
+        ]
+      ],
+      "icon": "img/brand/solrise-app-icon.png",
+      "in_use": {
+        "image": "img/work/solrise-hero.jpg",
+        "alt": "Solrise app on three phones"
+      }
+    },
+    {
+      "type": "statement",
+      "text": "Tap any number and see what it means right now, in plain words."
+    },
+    {
+      "type": "band",
+      "image": "img/work/solrise-guide.jpg",
+      "alt": "Solrise explaining air quality on a phone",
+      "background": "#f8f9fb"
+    },
+    {
+      "type": "screen",
+      "title": "Plan the drive.",
+      "text": "Trip forecast reads each town for the hour you get there.",
+      "image": "img/brand/solrise-ipad-trip.webp",
+      "alt": "Solrise trip forecast on iPad"
+    }
+  ]
+}

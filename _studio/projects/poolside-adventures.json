@@ -1,0 +1,85 @@
+{
+  "name": "Poolside Adventures",
+  "line": "A climbing tower, filmed from the air.",
+  "tag": "Film and aerial",
+  "services": [
+    "photo"
+  ],
+  "order": 10,
+  "home": true,
+  "size": "wide",
+  "description": "Four aerial films of an in-pool climbing tower at Bloomington Country Club, St. George, Utah.",
+  "cover": "img/work/poolside-adventures/01-tower-in-pool.jpg",
+  "cover_alt": "Clear climbing tower standing in a turquoise pool",
+  "opening": {
+    "style": "photo",
+    "image": "img/work/poolside-adventures/01-tower-in-pool.jpg"
+  },
+  "links": [],
+  "blocks": [
+    {
+      "type": "statement",
+      "text": "A climbing tower that stands in the water. The best way to show it was from the air."
+    },
+    {
+      "type": "films",
+      "items": [
+        {
+          "title": "The tower",
+          "button": "Play",
+          "embed": "https://www.youtube.com/embed/6RT3-T3p11U?rel=0&autoplay=1",
+          "poster": "https://i.ytimg.com/vi/6RT3-T3p11U/maxresdefault.jpg"
+        },
+        {
+          "title": "Around the tower",
+          "button": "Play",
+          "embed": "https://www.youtube.com/embed/8qAf2KirQ9E?rel=0&autoplay=1",
+          "poster": "https://i.ytimg.com/vi/8qAf2KirQ9E/maxresdefault.jpg"
+        },
+        {
+          "title": "Around the pool",
+          "button": "Play",
+          "embed": "https://www.youtube.com/embed/hXXBL1u5W_U?rel=0&autoplay=1",
+          "poster": "https://i.ytimg.com/vi/hXXBL1u5W_U/maxresdefault.jpg"
+        },
+        {
+          "title": "The club",
+          "button": "Play",
+          "embed": "https://www.youtube.com/embed/p9V4mg_SpPE?rel=0&autoplay=1",
+          "poster": "https://i.ytimg.com/vi/p9V4mg_SpPE/maxresdefault.jpg"
+        }
+      ]
+    },
+    {
+      "type": "full",
+      "image": "img/hero-2.jpg",
+      "alt": "Bloomington Country Club and its golf course from the air"
+    },
+    {
+      "type": "facts",
+      "items": [
+        [
+          "Four films",
+          "One overview, two orbits, and a club aerial."
+        ],
+        [
+          "Shot in place",
+          "In the water at Bloomington Country Club, St. George, Utah."
+        ],
+        [
+          "Flown legally",
+          "FAA Part 107, with the airspace checked first."
+        ]
+      ]
+    },
+    {
+      "type": "credit",
+      "text": "Aerial partner on a production by",
+      "link": [
+        "Elite Media Productions",
+        "https://www.elitemediaproductions.net"
+      ],
+      "after": ", Las Vegas."
+    }
+  ]
+}

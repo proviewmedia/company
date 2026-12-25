@@ -1,0 +1,322 @@
+"""Builds every page of proviewstudio.com.
+
+  python3 _studio/build.py            build the pages
+  python3 _studio/build.py --preview  build, then open them at http://localhost:8797
+
+Words and projects live in _studio/. The .html files in the main folder are made
+by this script, so edit _studio/ and not the .html files. See _studio/HOW-TO.md.
+"""
+import hashlib, html, json, re, shutil, struct, subprocess, sys
+from pathlib import Path
+
+S = Path(__file__).resolve().parent
+R = S.parent
+SITE = 'https://www.proviewstudio.com'
+MAIL = 'proviewmediaco@gmail.com'
+TEL = '(702) 527-1837'
+CITIES = ['College Station', 'Houston', 'Austin', 'San Antonio', 'Waco', 'Dallas']
+KINDS = {'photo': 'Photography', 'web': 'Websites', 'brand': 'Branding'}
+problems, made = [], []
+
+def svg(d, fill='none'):
+    return f'<svg width="22" height="22" viewBox="0 0 24 24" fill="{fill}" stroke="{"none" if fill != "none" else "currentColor"}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+NX = svg('<path d="M5 12h14M13 6l6 6-6 6"/>')
+TRI = svg('<path d="M8 5l11 7-11 7z"/>', 'currentColor')
+e = lambda t: html.escape(str(t), quote=True).replace("'", '’').replace('&#x27;', '’')
+
+def load(name):
+    f = S / name
+    try:
+        return json.loads(f.read_text())
+    except json.JSONDecodeError as x:
+        sys.exit(f'STOPPED. {f.relative_to(R)} has a typing mistake near line {x.lineno}: {x.msg}')
+
+# ---------- pictures ----------
+def size(f):
+    b = f.read_bytes()
+    if b[:8] == b'\x89PNG\r\n\x1a\n':
+        return struct.unpack('>II', b[16:24])
+    if b[:2] == b'\xff\xd8':
+        i = 2
+        while i < len(b) - 9:
+            if b[i] != 0xFF: i += 1; continue
+            m = b[i + 1]
+            if m in (0xC0, 0xC1, 0xC2): return struct.unpack('>HH', b[i + 5:i + 9])[::-1]
+            i += 2 + struct.unpack('>H', b[i + 2:i + 4])[0] if not (m == 0xFF or 0xD0 <= m <= 0xD8) else (1 if m == 0xFF else 2)
+    return None
+
+seen = {}
+def img(src, alt='', cls='', sizes='100vw', eager=False, w=None):
+    a = f' class="{cls}"' if cls else ''
+    load_ = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    if src.startswith('http'):
+        return f'<img{a} src="{e(src)}" alt="{e(alt)}"{load_}>'
+    f = R / src
+    if not f.exists():
+        problems.append(f'Picture not found: {src}')
+        return ''
+    if src not in seen:
+        d = size(f); small = ''
+        if d and d[0] > 1500 and f.suffix.lower() in ('.jpg', '.jpeg'):
+            small = 'img/small/' + src.removeprefix('img/')
+            t = R / small
+            if (not t.exists() or t.stat().st_mtime < f.stat().st_mtime) and shutil.which('sips'):
+                t.parent.mkdir(parents=True, exist_ok=True)
+                subprocess.run(['sips', '--resampleWidth', '1200', '-s', 'formatOptions', '80', str(f), '--out', str(t)], capture_output=True)
+            if not t.exists(): small = ''
+            if f.stat().st_size > 1_500_000: problems.append(f'NOTE {src} is {f.stat().st_size/1e6:.1f} MB. Export it at 2400px wide so the page stays fast.')
+        seen[src] = (d, small)
+    d, small = seen[src]
+    dim = f' width="{w}"' if w else (f' width="{d[0]}" height="{d[1]}"' if d else '')
+    ss = f' srcset="/{small} 1200w, /{src} {d[0]}w" sizes="{sizes}"' if small else ''
+    return f'<img{a} src="/{src}"{ss} alt="{e(alt)}"{dim}{load_}>'
+FULL = '(max-width:860px) 180vw, 100vw'
+HALF = '(max-width:860px) 100vw, 50vw'
+
+# ---------- the page around every page ----------
+def ver(p): return hashlib.md5((R / p).read_bytes()).hexdigest()[:8]
+def page(path, title, desc, body, solid=False, scripts=(), share='img/hero-2.jpg', index=True, ld=''):
+    """path: '' for home, 'about', 'work/' for a folder's front page, 'work/solrise'."""
+    f = R / (path + 'index.html' if path == '' or path.endswith('/') else path + '.html')
+    f.parent.mkdir(parents=True, exist_ok=True)
+    url = f'{SITE}/{path}'
+    here = path.split('/')[0]
+    cur = lambda k: ' aria-current="page"' if here == k else ''
+    nav = ''.join(f'<a href="{u}"{cur(k)}>{t}</a>' for k, u, t in (('work', '/work/', 'Work'), ('services', '/services/', 'Services'), ('about', '/about', 'About')))
+    cta = '#start' if path in ('', 'contact') else '/contact'
+    js = ''.join(f'<script src="/js/{s}.js?v={ver(f"js/{s}.js")}"></script>' for s in ('site', *scripts))
+    f.write_text(f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="{'index, follow' if index else 'noindex'}">
+<link rel="icon" type="image/jpeg" href="/favicon.jpg">
+<link rel="apple-touch-icon" href="/favicon.jpg">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="Proview Studio">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}/{share}">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DY4F84XLV0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-DY4F84XLV0');</script>
+<link rel="stylesheet" href="/site.css?v={ver('site.css')}">{ld}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav{' on keep' if solid else ''}"><div class="wrap"><a class="brand" href="/">Proview Studio</a><nav id="menu" aria-label="Main">{nav}</nav><a class="cta" href="{cta}">Start a project</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button></div></header>
+<main id="main">
+{body}
+</main>
+<footer class="foot"><div class="wrap"><b>Proview Studio</b>
+<nav class="cols" aria-label="Footer"><div><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about">About</a><a href="/contact">Contact</a></div><div><a href="/services/commercial-photography">Photography</a><a href="/services/websites">Websites</a><a href="/services/brand">Branding</a><a href="/services/custom-software">Custom software</a></div><div><a href="/industries/">Industries</a><a href="https://www.theinqpress.com">The INQ Press</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div><a href="tel:+17025271837">{TEL}</a><a href="mailto:{MAIL}">Email us</a><p>Bryan, Texas</p></div></nav></div></footer>
+{js}
+</body>
+</html>
+''')
+    made.append((url, index))
+
+def moved(old, new):
+    f = R / f'{old}.html'
+    f.write_text(f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>This page moved | Proview Studio</title>
+<link rel="canonical" href="{SITE}{new}">
+<meta http-equiv="refresh" content="0; url={new}">
+</head>
+<body><p>This page moved to <a href="{new}">{SITE}{new}</a>.</p></body>
+</html>
+''')
+
+# ---------- building blocks a project or service page can use ----------
+pic = lambda s, a='', z=HALF: f'<div class="pic">{img(s, a, sizes=z)}</div>'
+def facts(items, cls='facts'):
+    return f'<section class="wrap {cls}">' + ''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in items) + '</section>'
+def film(x):
+    return f'<figure class="film" data-src="{e(x["embed"])}" data-title="{e(x["title"])}"><div class="pic">{img(x["poster"], sizes=FULL)}<button class="play" type="button" aria-label="{e(x["button"])}: {e(x["title"])}">{TRI if x["button"] in ("Play", "Watch the film") else ""}{e(x["button"])}</button></div><figcaption>{e(x["title"])}</figcaption></figure>'
+def films(b):
+    n = len(b['items'])
+    return f'<section class="wrap films{" one" if n == 1 else ""}">' + ''.join(map(film, b['items'])) + '</section>'
+def board(b):
+    def t(c, x, cap): return f'<div class="{c}" style="background:{x["background"]};color:{"#fff" if x.get("light") else "#1d1d1f"}">{img(x["image"], x.get("alt", ""))}<span>{e(cap)}</span></div>'
+    pal = ''.join(f'<i style="background:{h};color:{"#fff" if l else "#1d1d1f"}">{e(n)}<br>{h}</i>' for n, h, l in b['colors'])
+    ic = ''.join(img(b['icon'], w=w) for w in (120, 76, 48, 28))
+    return f'<section class="wrap"><div class="board">{t("b1", b["logo"], "The logo")}{t("b2", b["mark"], "The mark")}{t("b2", b["second"], b["second"]["label"])}<div class="b3">{pal}</div><div class="b4" style="background:#f5f5f7">{ic}<span>Clear at every size</span></div><div class="b5" style="background:#f5f5f7">{img(b["in_use"]["image"], b["in_use"]["alt"])}<span>In use</span></div></div></section>'
+def credit(b):
+    t, u = b['link']
+    return f'<p class="wrap credit">{e(b["text"])} <a href="{e(u)}">{e(t)}</a>{e(b.get("after", ""))}</p>'
+BLOCKS = {
+    'statement': lambda b: f'<section class="wrap state"><p>{e(b["text"])}</p></section>',
+    'full': lambda b: f'<section class="bleed">{img(b["image"], b["alt"], sizes=FULL)}</section>',
+    'band': lambda b: f'<section class="band" style="background:{b["background"]}">{img(b["image"], b["alt"])}</section>',
+    'pair': lambda b: '<section class="wrap pair">' + ''.join(pic(i, a) for i, a in b['items']) + '</section>',
+    'facts': lambda b: facts(b['items']),
+    'numbers': lambda b: '<section class="wrap nums">' + ''.join(f'<div><b>{e(n)}</b><p>{e(t)}</p></div>' for n, t in b['items']) + '</section>',
+    'films': films, 'brand-board': board, 'credit': credit,
+    'logos': lambda b: '<section class="logos">' + ''.join(f'<div style="background:{c}">{img(i, a)}</div>' for i, a, c in b['items']) + '</section>',
+    'screen': lambda b: f'<section class="dark"><div class="wrap"><h2>{e(b["title"])}</h2><p class="lead">{e(b["text"])}</p><div class="screen">{img(b["image"], b["alt"])}</div></div></section>',
+    'loyalty-card': lambda b: '<section class="dark"><div class="wrap try"><div><h2>Try it.</h2><p class="lead">Ring up a sale and the card stamps itself.</p><div class="shops" id="shops" role="group" aria-label="Sample shop"></div><button class="btn" type="button" id="sale">Ring up a sale</button></div><div class="pass" id="pass"></div></div></section>',
+}
+def blocks(items, where):
+    out = ''
+    for b in items:
+        if b.get('type') not in BLOCKS:
+            problems.append(f'{where}: unknown block "{b.get("type")}". Pick from: {", ".join(BLOCKS)}'); continue
+        try: out += BLOCKS[b['type']](b)
+        except KeyError as x: problems.append(f'{where}: the "{b["type"]}" block is missing {x}')
+    return out
+CTA = '<section class="cta-band"><div class="wrap"><h2>Tell us what you’re making.</h2><a class="btn" href="/contact">Start a project</a></div></section>'
+BOOK = '<section class="book" id="start"><div class="wrap"><div class="pick"><div class="sheet" id="steps"><noscript><h2>Start a project</h2><p>Call ' + TEL + f' or email <a href="mailto:{MAIL}">{MAIL}</a>.</p></noscript></div><aside class="bag" id="bag" aria-label="Your project"></aside></div></div></section>'
+
+# ---------- projects ----------
+projects = []
+for f in sorted((S / 'projects').glob('*.json')):
+    if f.stem.startswith('_'): continue
+    p = load(f'projects/{f.name}'); p['slug'] = f.stem
+    miss = [k for k in ('name', 'line', 'tag', 'services', 'order', 'description', 'cover', 'cover_alt', 'opening', 'blocks') if k not in p]
+    if miss: problems.append(f'projects/{f.name} is missing: {", ".join(miss)}'); continue
+    bad = set(p['services']) - set(KINDS)
+    if bad or not p['services']: problems.append(f'projects/{f.name}: services must be from {", ".join(KINDS)}')
+    if p.get('draft'): continue
+    projects.append(p)
+projects.sort(key=lambda p: p['order'])
+by = {p['slug']: p for p in projects}
+
+def layout(ps):
+    """A single half-width project left alone in a row becomes full width, so there is never a gap."""
+    out, run = [], []
+    def flush():
+        if len(run) % 2: run[-1] = (run[-1][0], True)
+        out.extend(run); run.clear()
+    for p in ps:
+        if p.get('size') == 'wide': flush(); out.append((p, True))
+        else: run.append((p, False))
+    flush(); return out
+def tile(p, wide, home=False):
+    if p.get('tiles'):
+        art = '<div class="pic sys">' + ''.join(f'<div style="background:{t["background"]}">{img(t["image"], t["alt"], "scr" if t.get("screen") else "")}</div>' for t in p['tiles']) + '</div>'
+    else: art = pic(p['cover'], p['cover_alt'], '(max-width:860px) 100vw, 95vw' if wide else HALF)
+    if p.get('cover_focus'): art = art.replace('<img', f'<img style="object-position:{e(p["cover_focus"])}"', 1)
+    line, src = (p['home_line'], f'<small>{e(p["home_source"])}</small>') if home and p.get('home_line') else (p['line'], '')
+    return f'<a{" class=wide" if wide else ""} data-kind="{" ".join(p["services"])}" data-size="{p.get("size", "half")}" href="/work/{p["slug"]}">{art}<div class="meta"><div><h3>{e(p["name"])}</h3><p>{e(line)}{src}</p></div><span>{e(p["tag"])}</span></div></a>'
+grid = lambda ps, home=False: '<div class="proj">' + ''.join(tile(p, w, home) for p, w in layout(ps)) + '</div>'
+
+for i, p in enumerate(projects):
+    o = p['opening']; q = projects[(i + 1) % len(projects)]
+    links = ''.join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in p.get('links', []))
+    copy = f'<div class="ctitle"><h1>{e(p["name"])}</h1><p>{e(p["line"])}</p><div class="cl"><span>{e(p["tag"])}</span>{links}</div></div>'
+    if o['style'] == 'photo': h = f'<section class="case photo">{img(o["image"], cls="cover", sizes=FULL, eager=True)}{copy}</section>'
+    elif o['style'] == 'logo': h = f'<section class="case color" style="background:{o["background"]}">{img(o["image"], cls="art", eager=True)}{copy}</section>'
+    else: h = f'<section class="case device" style="background:{o["background"]}">{copy}{img(o["image"], eager=True)}</section>'
+    nxt = f'<section class="next"><div class="wrap"><a class="big" href="/work/{q["slug"]}"><span>Next project</span><b>{e(q["name"])} {NX}</b></a><a class="go" href="/work/">See all work</a></div></section>'
+    page('work/' + p['slug'], f'{p["name"]} | Proview Studio', p['description'], h + blocks(p['blocks'], f'projects/{p["slug"]}.json') + nxt + CTA,
+         scripts=('pass',) if any(b.get('type') == 'loyalty-card' for b in p['blocks']) else (), share=p['cover'])
+    for old in p.get('old_addresses', []): moved('work/' + old, '/work/' + p['slug'])
+filters = '<div class="filter" role="group" aria-label="Show">' + ''.join(f'<button type="button" data-f="{k}" aria-pressed="{str(not k).lower()}">{t}</button>' for k, t in (('', 'All'), *KINDS.items())) + '</div>'
+page('work/', 'Work | Proview Studio', 'Selected photography, websites, and branding by Proview Studio.',
+     f'<section class="top wrap"><h1>Our work.</h1><p class="lead">Photography, websites, and branding for real businesses.</p>{filters}</section><section class="wrap">{grid(projects)}<p class="credit" id="count" role="status"></p><p class="credit">Also from the studio: <a href="https://www.marcavo.com">Marcavo</a></p></section>' + CTA, solid=True, scripts=('work',))
+
+# ---------- services ----------
+services = load('services.json'); sv = {s['slug']: s for s in services}
+MAIN = [('photo', 'commercial-photography', 'Photography', 'photography'), ('web', 'websites', 'Websites', 'a website'), ('brand', 'brand', 'Branding', 'branding')]
+short = {'websites': 'Websites', 'brand': 'Branding'}
+def crumb(u, t): return f'<a class="crumb" href="{u}">{t}</a>'
+for s in services:
+    rel = [by[x] for x in s['projects'] if x in by]
+    others = ''.join(f'<li><a href="/services/{o["slug"]}">{e(short.get(o["slug"], o["name"]))}{NX}</a></li>' for o in services if o is not s)
+    b = f'<section class="top wrap">{crumb("/services/", "Services")}<h1 class="mid">{e(s["name"])}.</h1><p class="lead">{e(s["line"])}</p><div class="more"><a class="btn" href="/contact?service={s["form"]}">Start a project</a></div></section>'
+    b += blocks(s['blocks'], f'services.json, {s["slug"]}') + facts(s['facts'])
+    b += f'<section class="wrap"><div class="price"><div><p>Projects start around</p><strong>{e(s["price"])}</strong><p>{e(s["price_for"])}</p></div><div><p>That is a ballpark. Every project is different, so tell us about yours and we will send you a quote.</p><a class="btn" href="/contact?service={s["form"]}">Get a quote</a></div></div></section>'
+    if rel: b += f'<section class="wrap rel"><h2>See it in use.</h2>{grid([{**p, "size": "half"} for p in rel])}</section>'
+    if s.get('questions'): b += '<section class="wrap rel"><h2>Questions.</h2><div class="faq">' + ''.join(f'<details><summary>{e(q)}<i></i></summary><p>{e(a)}</p></details>' for q, a in s['questions']) + '</div></section>'
+    b += f'<section class="wrap also"><h2>More services.</h2><ul>{others}</ul></section>' + CTA
+    page('services/' + s['slug'], s['title'], s['description'], b, solid=True)
+hub = ''
+shots = {'photo': [('img/work/poolside-adventures/01-tower-in-pool.jpg', 'Climbing tower in a pool'), ('img/work/lennar-centennial-heights/06-front-elevation.jpg', 'Front of a townhome')],
+         'web': [('img/work/ez-shoe-repair.jpg', 'EZ Shoe Repair on a laptop'), ('img/work/thoroughgene.jpg', 'Thoroughgene Massage website')], 'brand': []}
+for k, slug, name, start in MAIN:
+    s = sv[slug]
+    row = BLOCKS['pair']({'items': shots[k]}) if shots[k] else ''
+    hub += f'<section class="serv" id="{k}"><div class="wrap"><h2>{name}.</h2><p class="lead">{e(s["line"])}</p></div>{blocks(s["blocks"], slug)}{row}{facts(s["facts"], "list")}<div class="wrap more"><a class="btn" href="/contact?service={k}">Start with {start}</a><a class="go" href="/services/{slug}">More about {name.lower()}</a></div></section>'
+rest = ''.join(f'<li><a href="/services/{s["slug"]}">{e(s["name"])}{NX}</a></li>' for s in services if s['slug'] not in {m[1] for m in MAIN})
+page('services/', 'Services | Proview Studio', 'Photography, websites, and branding from one team, plus video, aerial, 3D, and custom software.',
+     '<section class="top wrap"><h1>What we do.</h1></section><nav class="wrap jump" aria-label="On this page">' + ''.join(f'<a href="#{k}">{n}.</a>' for k, _, n, _ in MAIN) + f'</nav>{hub}<section class="wrap also"><h2>Also from us.</h2><ul>{rest}</ul></section>' + CTA, solid=True)
+moved('services/site-documentation', '/services/construction-documentation')
+
+# ---------- industries ----------
+ind = load('industries.json')
+for d in ind:
+    others = ''.join(f'<li><a href="/industries/{o["slug"]}">{e(o["name"])}{NX}</a></li>' for o in ind if o is not d)
+    page('industries/' + d['slug'], d['title'], d['description'],
+         f'<section class="top wrap">{crumb("/industries/", "Industries")}<h1 class="mid">{e(d["name"])}.</h1><p class="lead">{e(d["line"])}</p><div class="more"><a class="btn" href="/contact">Start a project</a><a class="go" href="/work/">See the work</a></div></section>'
+         + BLOCKS['full']({'image': d['image'], 'alt': d['alt']}) + facts(d['facts']) + f'<section class="wrap also"><h2>More industries.</h2><ul>{others}</ul></section>' + CTA, solid=True, share=d['image'])
+page('industries/', 'Industries | Proview Studio', 'Photography, websites, and branding for six kinds of business.',
+     '<section class="top wrap"><h1>Industries.</h1><p class="lead">Six kinds of business we can help.</p></section><section class="wrap"><div class="proj">'
+     + ''.join(f'<a href="/industries/{d["slug"]}">{pic(d["image"], d["alt"])}<div class="meta"><div><h3>{e(d["name"])}</h3><p>{e(d["line"])}</p></div></div></a>' for d in ind) + '</div></section>' + CTA, solid=True)
+
+# ---------- about, contact, legal, 404 ----------
+team = load('team.json')
+people = '<section class="wrap rel"><h2>The team.</h2><div class="team">' + ''.join(f'<div>{pic(t["photo"], t["name"])}<h3>{e(t["name"])}</h3><p>{e(t["role"])}</p></div>' for t in team) + '</div></section>' if team else ''
+page('about', 'About | Proview Studio', 'Proview Studio is a photography, web, and branding team based in Bryan, Texas, working across the state.',
+     f'<section class="case photo">{img("img/work/lennar-centennial-heights/03-mountain-view.jpg", cls="cover", sizes=FULL, eager=True)}<div class="ctitle"><h1>We’re Proview.</h1><p>We photograph it, design it, and build it.</p></div></section>'
+     + BLOCKS['statement']({'text': 'We started in 2017 so businesses could get their photos, website, and branding from one team that sees the whole picture.'})
+     + facts([['Photographers', 'On the ground and in the air.'], ['Designers', 'Logos, print, and years of product design for legal, healthcare, fitness, and logistics.'], ['FAA certified', 'Part 107 remote pilot, airspace cleared before we fly.']])
+     + people + '<section class="wrap places"><p class="lead">Based in Bryan, Texas. Working in</p><ul>' + ''.join(f'<li>{c}</li>' for c in CITIES) + '</ul></section>'
+     + f'<section class="inq"><div class="wrap">{img("img/inq-logo-white.png", "The INQ Press")}<div><h2>Need it printed?</h2><p class="lead">Shirts, hats, signs, and prints come from our sister shop.</p><a class="btn" href="https://www.theinqpress.com">Visit The INQ Press</a></div></div></section>' + CTA)
+LD = '\n<script type="application/ld+json">\n' + json.dumps(load('business.json'), indent=1, ensure_ascii=False) + '\n</script>'
+page('contact', 'Contact | Proview Studio', 'Start a project with Proview Studio. Same business day reply.',
+     f'<section class="top wrap slim"><h1 class="mid">Let’s talk.</h1><p class="lead">Four quick steps, or call <a href="tel:+17025271837">{TEL}</a>.</p></section>' + BOOK, solid=True, scripts=('book',), ld=LD)
+page('privacy', 'Privacy policy | Proview Studio', 'What Proview Studio collects through this website, how it is used, and your choices.', (S / 'pages/privacy.html').read_text(), solid=True)
+page('terms', 'Terms of use | Proview Studio', 'The terms for using the Proview Studio website.', (S / 'pages/terms.html').read_text(), solid=True)
+page('404', 'Page not found | Proview Studio', 'That page is not here.', '<section class="top wrap lost"><h1 class="mid">That page moved.</h1><p class="lead">Try one of these instead.</p><div class="more"><a class="btn" href="/">Home</a><a class="go" href="/work/">See the work</a><a class="go" href="/services/">Services</a></div></section>', solid=True, index=False)
+moved('work/peelr', '/work/')
+
+# ---------- home ----------
+H = load('home.json'); slides = ''
+for i, s in enumerate(H['slides']):
+    on = ' on' if not i else ''
+    if s['project'] not in by: problems.append(f'home.json: no project called {s["project"]}')
+    if 'logo' in s: slides += f'<div class="slide {s["shape"]}{on}" data-name="{e(s["label"])}" style="background:{s["background"]}">{img(s["logo"], cls="m")}</div>'
+    else: slides += f'<div class="slide photo{on}" data-name="{e(s["label"])}">{img(s["image"], sizes=FULL, eager=not i)}</div>'
+G = by['solrise']['opening']['background']
+quotes = load('quotes.json')
+quote = ''.join(f'<section class="quote"><div class="wrap"><p>“{e(q["words"])}”</p><small>{e(q["name"])}, {e(q["business"])}</small></div></section>' for q in quotes[:1])
+page('', 'Proview Studio | Photography, websites, and branding', 'Photography, websites, and branding for businesses in Bryan, College Station, and across Texas.',
+     f'''<section class="hero" aria-label="Our work">{slides}
+<div class="say"><div class="wrap"><h1>{e(H["headline"])}</h1><p class="sub">{e(H["line"])}</p><div class="ctrl"><a class="btn" href="#start">Start a project</a><a href="#work">See the work</a><span class="now" id="now"></span><div class="pair"><button type="button" id="hold" aria-label="Pause slideshow"></button><button type="button" id="next" aria-label="Next project">{NX}</button></div></div></div></div></section>
+<section class="work" id="work"><div class="wrap"><div class="head"><h2>Our work.</h2><a href="/work/">See all projects</a></div>{grid([p for p in projects if p.get("home")], True)}</div></section>
+<section class="do" id="services" aria-label="What we do"><div class="bg on" data-w="photo">{img("img/work/poolside-adventures/02-club-aerial.jpg", cls="f")}</div><div class="bg" data-w="web">{img("img/work/dardanos.jpg", cls="f")}</div><div class="bg" data-w="brand" style="background:{G}">{img("img/brand/solrise-mark-white.svg", cls="sunbig")}</div>
+<div class="wrap">''' + ''.join(f'<button class="word" type="button" data-w="{k}">{n}.</button>' for k, _, n, _ in MAIN) + f'''<div class="info" id="info" aria-live="polite"></div></div></section>
+{quote}<section class="we{"" if quote else " solo"}" id="about"><div class="wrap"><h2>We’re Proview.</h2><div><p>We photograph it, design it, and build it. One team, from the first photo to the finished website.</p><p>We’re based in Bryan and work in College Station, Houston, Austin, San Antonio, Waco, and Dallas.</p><a class="go" href="/about">About us</a></div></div></section>
+{BOOK}''', scripts=('home', 'book'), ld=LD)
+
+# ---------- sitemap and checks ----------
+(R / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u, i in made if i) + '</urlset>\n')
+addr = {u.removeprefix(SITE) for u, _ in made}
+for f in [*R.glob('*.html'), *(x for d in ('work', 'services', 'industries') for x in (R / d).glob('*.html'))]:
+    t = f.read_text(); n = f.relative_to(R)
+    if '\u2014' in t: problems.append(f'{n} has a long dash in the copy')
+    for u in set(re.findall(r'href="(/[^"?#]*)', t)):
+        if u not in addr and not (R / u.lstrip('/')).is_file() and u != '/favicon.jpg': problems.append(f'{n} links to {u}, which does not exist')
+print(f'Built {len(made)} pages, {len(projects)} projects.')
+for x in dict.fromkeys(problems): print(' -', x)
+if [x for x in problems if not x.startswith('NOTE')]: sys.exit('Fix these before publishing.')
+
+if '--preview' in sys.argv:
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+    class Clean(SimpleHTTPRequestHandler):
+        def __init__(self, *a, **k): super().__init__(*a, directory=str(R), **k)
+        def end_headers(self): self.send_header('Cache-Control', 'no-store'); super().end_headers()
+        def log_message(self, *a): pass
+        def translate_path(self, p):
+            f = Path(super().translate_path(p)); h = Path(str(f) + '.html')
+            return str(h if not p.split('?')[0].endswith('/') and not f.is_file() and h.is_file() else f)
+    print('Preview: http://localhost:8797  (Control C to stop)', flush=True)
+    ThreadingHTTPServer(('127.0.0.1', 8797), Clean).serve_forever()

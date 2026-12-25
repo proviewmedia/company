@@ -1,0 +1,54 @@
+{
+  "name": "EZ Shoe Repair",
+  "line": "Point at the damage. Check out.",
+  "tag": "Website",
+  "services": [
+    "web"
+  ],
+  "order": 60,
+  "home": true,
+  "size": "half",
+  "description": "EZ Shoe Repair, a visual checkout for mail-in shoe repair.",
+  "cover": "img/work/ez-shoe-repair-cart.jpg",
+  "cover_alt": "EZ Shoe Repair cart on a laptop",
+  "opening": {
+    "style": "screen",
+    "image": "img/work/ez-shoe-repair.jpg",
+    "background": "#ff924d"
+  },
+  "links": [
+    [
+      "Visit the site",
+      "https://ezshoerepair.com"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "statement",
+      "text": "If you can see the damage, you can order the repair."
+    },
+    {
+      "type": "facts",
+      "items": [
+        [
+          "Show, not tell",
+          "Every repair is a photo, a plain description, and a price."
+        ],
+        [
+          "Tap, not type",
+          "Built for phones, with fewer fields to fill in."
+        ],
+        [
+          "Repairs by mail",
+          "From anywhere in the US, with a prepaid label."
+        ]
+      ]
+    },
+    {
+      "type": "band",
+      "image": "img/work/ez-shoe-repair-cart.jpg",
+      "alt": "EZ Shoe Repair cart on a laptop",
+      "background": "#ff924d"
+    }
+  ]
+}

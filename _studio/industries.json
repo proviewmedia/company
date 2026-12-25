@@ -1,0 +1,140 @@
+[
+  {
+    "slug": "retail",
+    "name": "Retail and local business",
+    "line": "Look as good online as you do in person.",
+    "description": "Look as good online as you do in person. Photography, websites, and software for retail and local business.",
+    "title": "Retail and local business | Proview Studio",
+    "image": "img/card-retail.jpg",
+    "alt": "Diners at long tables in a bright restaurant",
+    "facts": [
+      [
+        "Photos",
+        "Your space at its best hour."
+      ],
+      [
+        "Website",
+        "Hours, menu, and booking, easy to update."
+      ],
+      [
+        "Google listing",
+        "Correct, current, and easy to find."
+      ]
+    ]
+  },
+  {
+    "slug": "golf-resorts",
+    "name": "Golf, resorts, and venues",
+    "line": "Show the whole property.",
+    "description": "Show the whole property. Photography, websites, and software for golf, resorts, and venues.",
+    "title": "Golf, resorts, and venues | Proview Studio",
+    "image": "img/card-golf-resorts.jpg",
+    "alt": "Aerial of a golf course and clubhouse",
+    "facts": [
+      [
+        "Aerial",
+        "The course and grounds from above."
+      ],
+      [
+        "3D and 360",
+        "Let guests explore before they book."
+      ],
+      [
+        "Website",
+        "Built to show it all off."
+      ]
+    ]
+  },
+  {
+    "slug": "property",
+    "name": "Property and construction",
+    "line": "Aerials now. A brand that lasts.",
+    "description": "Aerials now. A brand that lasts. Photography, websites, and software for property and construction.",
+    "title": "Property and construction | Proview Studio",
+    "image": "img/card-property.jpg",
+    "alt": "Steel framing on a construction site",
+    "facts": [
+      [
+        "Aerial",
+        "Fast, licensed, and airspace cleared."
+      ],
+      [
+        "Progress",
+        "The same views, visit after visit."
+      ],
+      [
+        "Listings",
+        "Film, tours, and a page for each property."
+      ]
+    ]
+  },
+  {
+    "slug": "manufacturing",
+    "name": "Manufacturing",
+    "line": "Show buyers the real floor.",
+    "description": "Show buyers the real floor. Photography, websites, and software for manufacturing.",
+    "title": "Manufacturing | Proview Studio",
+    "image": "img/card-manufacturing.jpg",
+    "alt": "Bottling machinery on a production line",
+    "facts": [
+      [
+        "Facility photos",
+        "Shot while the line is running."
+      ],
+      [
+        "Capability deck",
+        "The document buyers ask for."
+      ],
+      [
+        "Website",
+        "Clear on what you make and for whom."
+      ]
+    ]
+  },
+  {
+    "slug": "legal",
+    "name": "Legal and professional",
+    "line": "A firm that looks like itself.",
+    "description": "A firm that looks like itself. Photography, websites, and software for legal and professional.",
+    "title": "Legal and professional | Proview Studio",
+    "image": "img/card-legal.jpg",
+    "alt": "Wood paneled courtroom",
+    "facts": [
+      [
+        "Portraits",
+        "Your team, in your office."
+      ],
+      [
+        "Intake",
+        "Online forms instead of emailed PDFs."
+      ],
+      [
+        "Website",
+        "Clear about what you do and who you help."
+      ]
+    ]
+  },
+  {
+    "slug": "healthcare",
+    "name": "Healthcare and clinics",
+    "line": "Let patients see the real place.",
+    "description": "Let patients see the real place. Photography, websites, and software for healthcare and clinics.",
+    "title": "Healthcare and clinics | Proview Studio",
+    "image": "img/card-healthcare.jpg",
+    "alt": "Clean, bright clinic treatment room",
+    "facts": [
+      [
+        "Photos",
+        "Your rooms and your staff."
+      ],
+      [
+        "Website",
+        "Simple to read and simple to book."
+      ],
+      [
+        "Forms",
+        "Less paper at the front desk."
+      ]
+    ]
+  }
+]

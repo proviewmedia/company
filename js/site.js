@@ -1,0 +1,6 @@
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),money=n=>'$'+n.toLocaleString('en-US');
+const nav=$('.nav'),keep=nav.classList.contains('keep'),dark=$('.case.device'),solid=()=>nav.classList.toggle('on',keep||nav.classList.contains('open')||scrollY>innerHeight-90);nav.classList.toggle('navdark',!!dark);addEventListener('scroll',solid,{passive:true});solid();
+const bg=$('.burger'),menu=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);solid()};bg.onclick=()=>menu(!nav.classList.contains('open'));addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);bg.focus()}});
+$$('.film').forEach(f=>f.querySelector('.play').onclick=()=>{const p=f.querySelector('.pic');p.innerHTML=`<iframe src="${esc(f.dataset.src)}" title="${esc(f.dataset.title)}" allow="autoplay; encrypted-media; fullscreen; gyroscope; accelerometer; xr-spatial-tracking; picture-in-picture" allowfullscreen></iframe>`;p.firstChild.focus()});
+/* Old links that end in .html show the short address */
+{const p=location.pathname,c=p.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'');if(c!==p)history.replaceState(null,'',c+location.search+location.hash)}

@@ -1,0 +1,49 @@
+{
+  "name": "Intruity",
+  "line": "A name and a logo for OneLink.",
+  "tag": "Branding",
+  "services": [
+    "brand"
+  ],
+  "order": 80,
+  "home": false,
+  "size": "half",
+  "description": "Naming, logo design, and website support for Intruity and its OneLink platform.",
+  "cover": "img/work/intruity.jpg",
+  "cover_alt": "Intruity website showing OneLink",
+  "opening": {
+    "style": "screen",
+    "image": "img/work/intruity.jpg",
+    "background": "#e6e6ea"
+  },
+  "links": [
+    [
+      "Visit Intruity",
+      "https://intruity.com"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "statement",
+      "text": "Clients, leads, campaigns, and calls in one place. It needed one name."
+    },
+    {
+      "type": "facts",
+      "items": [
+        [
+          "Named",
+          "OneLink: clients, leads, campaigns, and calls."
+        ],
+        [
+          "Marked",
+          "A logo that works small and sits beside the parent brand."
+        ],
+        [
+          "Carried through",
+          "Design support until it was live on the site."
+        ]
+      ]
+    }
+  ],
+  "cover_focus": "50% 0%"
+}

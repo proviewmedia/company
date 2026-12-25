@@ -1,0 +1,64 @@
+{
+  "name": "Dardano’s Shoes",
+  "line": "A family shoe store, rebuilt to sell online.",
+  "tag": "Website",
+  "services": [
+    "web"
+  ],
+  "order": 20,
+  "home": true,
+  "size": "half",
+  "home_line": "$106K in online profit within six months.",
+  "home_source": "Footwear Insight, January 2023",
+  "description": "Dardano’s Shoes, a Denver family shoe store redesigned for online sales.",
+  "cover": "img/work/dardanos.jpg",
+  "cover_alt": "Dardano’s Shoes online store on a laptop",
+  "opening": {
+    "style": "screen",
+    "image": "img/work/dardanos.jpg",
+    "background": "#dee1e6"
+  },
+  "links": [
+    [
+      "Visit the store",
+      "https://www.dardanos.com"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "statement",
+      "text": "A new store online. More orders. Then a second location."
+    },
+    {
+      "type": "numbers",
+      "items": [
+        [
+          "$106K",
+          "online profit within six months of the redesign"
+        ],
+        [
+          "About 3x",
+          "online orders in the first quarter"
+        ],
+        [
+          "1 to 2",
+          "stores. Online growth helped fund a second location in 2022."
+        ]
+      ]
+    },
+    {
+      "type": "credit",
+      "text": "Source:",
+      "link": [
+        "Footwear Insight, January 2023",
+        "https://www.formula4media.com/articles/destination-dardanos"
+      ]
+    },
+    {
+      "type": "band",
+      "image": "img/work/dardanos-checkout.jpg",
+      "alt": "Dardano’s checkout page on a laptop",
+      "background": "#dee1e6"
+    }
+  ]
+}

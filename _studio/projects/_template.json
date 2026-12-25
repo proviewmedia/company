@@ -1,0 +1,61 @@
+{
+  "name": "Client name",
+  "line": "One short line about the project.",
+  "tag": "Photography",
+  "services": [
+    "photo"
+  ],
+  "order": 25,
+  "home": false,
+  "size": "half",
+  "draft": false,
+  "description": "One sentence for Google.",
+  "cover": "img/hero-2.jpg",
+  "cover_alt": "What the picture shows",
+  "opening": {
+    "style": "photo",
+    "image": "img/hero-2.jpg"
+  },
+  "links": [],
+  "blocks": [
+    {
+      "type": "statement",
+      "text": "The one thing to remember about this project."
+    },
+    {
+      "type": "full",
+      "image": "img/hero-3.jpg",
+      "alt": "What the picture shows"
+    },
+    {
+      "type": "pair",
+      "items": [
+        [
+          "img/hero-2.jpg",
+          "What it shows"
+        ],
+        [
+          "img/hero-3.jpg",
+          "What it shows"
+        ]
+      ]
+    },
+    {
+      "type": "facts",
+      "items": [
+        [
+          "What we did",
+          "One short line."
+        ],
+        [
+          "How",
+          "One short line."
+        ],
+        [
+          "Result",
+          "Only say what is true."
+        ]
+      ]
+    }
+  ]
+}
