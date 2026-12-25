@@ -47,6 +47,7 @@ def size(f):
 
 seen = {}
 def img(src, alt='', cls='', sizes='100vw', eager=False, w=None):
+    sw = 900 if src.startswith('img/photos/') else 1200  # width of the lighter copy
     a = f' class="{cls}"' if cls else ''
     load_ = ' fetchpriority="high"' if eager else ' loading="lazy"'
     if src.startswith('http'):
@@ -57,18 +58,18 @@ def img(src, alt='', cls='', sizes='100vw', eager=False, w=None):
         return ''
     if src not in seen:
         d = size(f); small = ''
-        if d and d[0] > 1500 and f.suffix.lower() in ('.jpg', '.jpeg'):
+        if d and d[0] > sw * 1.25 and f.suffix.lower() in ('.jpg', '.jpeg'):
             small = 'img/small/' + src.removeprefix('img/')
             t = R / small
             if (not t.exists() or t.stat().st_mtime < f.stat().st_mtime) and shutil.which('sips'):
                 t.parent.mkdir(parents=True, exist_ok=True)
-                subprocess.run(['sips', '--resampleWidth', '1200', '-s', 'formatOptions', '80', str(f), '--out', str(t)], capture_output=True)
+                subprocess.run(['sips', '--resampleWidth', str(sw), '-s', 'formatOptions', '80', str(f), '--out', str(t)], capture_output=True)
             if not t.exists(): small = ''
             if f.stat().st_size > 1_500_000: problems.append(f'NOTE {src} is {f.stat().st_size/1e6:.1f} MB. Export it at 2400px wide so the page stays fast.')
         seen[src] = (d, small)
     d, small = seen[src]
     dim = f' width="{w}"' if w else (f' width="{d[0]}" height="{d[1]}"' if d else '')
-    ss = f' srcset="/{small} 1200w, /{src} {d[0]}w" sizes="{sizes}"' if small else ''
+    ss = f' srcset="/{small} {sw}w, /{src} {d[0]}w" sizes="{sizes}"' if small else ''
     return f'<img{a} src="/{src}"{ss} alt="{e(alt)}"{dim}{load_}>'
 FULL = '(max-width:860px) 180vw, 100vw'
 HALF = '(max-width:860px) 100vw, 50vw'
@@ -200,16 +201,52 @@ def layout(ps):
         else: run.append((p, False))
     flush(); return out
 def tile(p, wide, home=False):
+    if p.get('gallery'): return photo_tile()
     if p.get('tiles'):
         art = '<div class="pic sys">' + ''.join(f'<div style="background:{t["background"]}">{img(t["image"], t["alt"], "scr" if t.get("screen") else "")}</div>' for t in p['tiles']) + '</div>'
     else: art = pic(p['cover'], p['cover_alt'], '(max-width:860px) 100vw, 95vw' if wide else HALF)
     if p.get('cover_focus'): art = art.replace('<img', f'<img style="object-position:{e(p["cover_focus"])}"', 1)
     line, src = (p['home_line'], f'<small>{e(p["home_source"])}</small>') if home and p.get('home_line') else (p['line'], '')
     return f'<a{" class=wide" if wide else ""} data-kind="{" ".join(p["services"])}" data-size="{p.get("size", "half")}" href="/work/{p["slug"]}">{art}<div class="meta"><div><h3>{e(p["name"])}</h3><p>{e(line)}{src}</p></div><span>{e(p["tag"])}</span></div></a>'
+# ---------- photo gallery: every .jpg in img/photos/<group>/ shows up, in name order ----------
+GAL = load('gallery.json')
+shots_in = {k: sorted((R / 'img/photos' / k).glob('*.jpg')) for k, _ in GAL['groups']}
+total = sum(map(len, shots_in.values()))
+def alt_of(f): return re.sub(r'^\d+-', '', f.stem).replace('-', ' ').capitalize()
+def rows(fs, want=3.0):
+    """Split photos into rows of about the same height, keeping their order and never cropping."""
+    a = [(lambda s: s[0] / s[1])(size(f)) for f in fs]; best = [(0, 0)]
+    for j in range(1, len(a) + 1):
+        best.append(min((best[i][0] + (sum(a[i:j]) - want) ** 2, i) for i in range(max(0, j - 6), j)))
+    cut, j = [], len(a)
+    while j: cut.append((best[j][1], j)); j = best[j][1]
+    return [list(zip(fs[i:j], a[i:j])) for i, j in reversed(cut)]
+def gallery(k):
+    out = ''; tall = [f for f in shots_in[k] if (lambda s: s[0] / s[1])(size(f)) <= 1.2]
+    solo = tall[-1] if len(tall) % 2 else None  # on phones, a vertical photo with no partner fills the row
+    for row in rows(shots_in[k]):
+        s = sum(x for _, x in row)
+        out += '<div class="grow">' + ''.join(f'<button type="button" class="shot{" land" if x > 1.2 else " solo" if f == solo else ""}" style="flex:{x:.4f} 1 0;aspect-ratio:{x:.4f}" aria-label="Open photo: {e(alt_of(f))}">{img(str(f.relative_to(R)), alt_of(f), sizes=f"(max-width:860px) {100 if x > 1.2 else 50}vw, {x / s * 95:.0f}vw")}</button>' for f, x in row) + '</div>'
+    return out
+def photo_tile():
+    pick = [next(f for f in shots_in[g.split('/')[0]] if f.stem.startswith(g.split('/')[1])) for g in GAL['tile']]
+    art = '<div class="pic sys">' + ''.join(f'<div>{img(str(f.relative_to(R)), alt_of(f), "fill", HALF)}</div>' for f in pick) + '</div>'
+    return f'<a class=wide data-kind="photo" data-size="wide" href="/work/photography">{art}<div class="meta"><div><h3>Photography</h3><p>{e(GAL["line"])}</p></div><span>{total} photos</span></div></a>'
+if total: projects.append({'slug': 'photography', 'order': GAL['order'], 'home': True, 'size': 'wide', 'gallery': True, 'services': ['photo']}); projects.sort(key=lambda p: p['order'])
+real = [p for p in projects if not p.get('gallery')]
 grid = lambda ps, home=False: '<div class="proj">' + ''.join(tile(p, w, home) for p, w in layout(ps)) + '</div>'
 
-for i, p in enumerate(projects):
-    o = p['opening']; q = projects[(i + 1) % len(projects)]
+if total:
+    tabs = [(k, n) for k, n in GAL['groups'] if shots_in[k]]
+    page('work/photography', 'Photography | Proview Studio', GAL['description'],
+         f'<section class="top wrap">{"<a class=crumb href=/work/>Work</a>"}<h1 class="mid">{e(GAL["title"])}</h1><p class="lead">{e(GAL["line"])}</p><div class="filter" role="group" aria-label="Show"><button type="button" data-f="" aria-pressed="true">All</button>'
+         + ''.join(f'<button type="button" data-f="{k}" aria-pressed="false">{e(n)}</button>' for k, n in tabs) + '</div></section>'
+         + ''.join(f'<section class="wrap shots" id="{k}"><h2>{e(n)}.</h2>{gallery(k)}</section>' for k, n in tabs)
+         + '<dialog class="box" id="box" aria-label="Photo"><img id="boximg" src="data:," alt=""><p id="boxcap" aria-live="polite"></p><button type="button" class="bx" data-m="close" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6L6 18"/>') + '</button><button type="button" class="bp" data-m="-1" aria-label="Previous photo">' + svg('<path d="M19 12H5M11 6l-6 6 6 6"/>') + '</button><button type="button" class="bn" data-m="1" aria-label="Next photo">' + NX + '</button></dialog>'
+         + '<section class="cta-band"><div class="wrap"><h2>Need photos like these?</h2><a class="btn" href="/contact?service=photo">Start a project</a></div></section>',
+         solid=True, scripts=('gallery',), share=str(shots_in[tabs[0][0]][0].relative_to(R)))
+for i, p in enumerate(real):
+    o = p['opening']; q = real[(i + 1) % len(real)]
     links = ''.join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in p.get('links', []))
     copy = f'<div class="ctitle"><h1>{e(p["name"])}</h1><p>{e(p["line"])}</p><div class="cl"><span>{e(p["tag"])}</span>{links}</div></div>'
     if o['style'] == 'photo': h = f'<section class="case photo">{img(o["image"], cls="cover", sizes=FULL, eager=True)}{copy}</section>'
@@ -234,17 +271,20 @@ for s in services:
     b = f'<section class="top wrap">{crumb("/services/", "Services")}<h1 class="mid">{e(s["name"])}.</h1><p class="lead">{e(s["line"])}</p><div class="more"><a class="btn" href="/contact?service={s["form"]}">Start a project</a></div></section>'
     b += blocks(s['blocks'], f'services.json, {s["slug"]}') + facts(s['facts'])
     b += f'<section class="wrap"><div class="price"><div><p>Projects start around</p><strong>{e(s["price"])}</strong><p>{e(s["price_for"])}</p></div><div><p>That is a ballpark. Every project is different, so tell us about yours and we will send you a quote.</p><a class="btn" href="/contact?service={s["form"]}">Get a quote</a></div></div></section>'
+    if s['slug'] in ('commercial-photography', 'portraits') and total:
+        g = 'portraits' if s['slug'] == 'portraits' else 'food'
+        b += f'<section class="wrap shots"><h2>From the gallery.</h2>{gallery(g) if g == "portraits" else "".join(gallery(g).partition(chr(60) + "/div>")[:2])}<a class="go" href="/work/photography">See all {total} photos</a></section>'
     if rel: b += f'<section class="wrap rel"><h2>See it in use.</h2>{grid([{**p, "size": "half"} for p in rel])}</section>'
     if s.get('questions'): b += '<section class="wrap rel"><h2>Questions.</h2><div class="faq">' + ''.join(f'<details><summary>{e(q)}<i></i></summary><p>{e(a)}</p></details>' for q, a in s['questions']) + '</div></section>'
     b += f'<section class="wrap also"><h2>More services.</h2><ul>{others}</ul></section>' + CTA
     page('services/' + s['slug'], s['title'], s['description'], b, solid=True)
-hub = ''
+hub = ''; see = f'<a class="go" href="/work/photography">See all {total} photos</a>' if total else ''
 shots = {'photo': [('img/work/poolside-adventures/01-tower-in-pool.jpg', 'Climbing tower in a pool'), ('img/work/lennar-centennial-heights/06-front-elevation.jpg', 'Front of a townhome')],
          'web': [('img/work/ez-shoe-repair.jpg', 'EZ Shoe Repair on a laptop'), ('img/work/thoroughgene.jpg', 'Thoroughgene Massage website')], 'brand': []}
 for k, slug, name, start in MAIN:
     s = sv[slug]
     row = BLOCKS['pair']({'items': shots[k]}) if shots[k] else ''
-    hub += f'<section class="serv" id="{k}"><div class="wrap"><h2>{name}.</h2><p class="lead">{e(s["line"])}</p></div>{blocks(s["blocks"], slug)}{row}{facts(s["facts"], "list")}<div class="wrap more"><a class="btn" href="/contact?service={k}">Start with {start}</a><a class="go" href="/services/{slug}">More about {name.lower()}</a></div></section>'
+    hub += f'<section class="serv" id="{k}"><div class="wrap"><h2>{name}.</h2><p class="lead">{e(s["line"])}</p></div>{blocks(s["blocks"], slug)}{row}{facts(s["facts"], "list")}<div class="wrap more"><a class="btn" href="/contact?service={k}">Start with {start}</a><a class="go" href="/services/{slug}">More about {name.lower()}</a>{see if k == "photo" else ""}</div></section>'
 rest = ''.join(f'<li><a href="/services/{s["slug"]}">{e(s["name"])}{NX}</a></li>' for s in services if s['slug'] not in {m[1] for m in MAIN})
 page('services/', 'Services | Proview Studio', 'Photography, websites, and branding from one team, plus video, aerial, 3D, and custom software.',
      '<section class="top wrap"><h1>What we do.</h1></section><nav class="wrap jump" aria-label="On this page">' + ''.join(f'<a href="#{k}">{n}.</a>' for k, _, n, _ in MAIN) + f'</nav>{hub}<section class="wrap also"><h2>Also from us.</h2><ul>{rest}</ul></section>' + CTA, solid=True)
@@ -305,7 +345,7 @@ for f in [*R.glob('*.html'), *(x for d in ('work', 'services', 'industries') for
     if '\u2014' in t: problems.append(f'{n} has a long dash in the copy')
     for u in set(re.findall(r'href="(/[^"?#]*)', t)):
         if u not in addr and not (R / u.lstrip('/')).is_file() and u != '/favicon.jpg': problems.append(f'{n} links to {u}, which does not exist')
-print(f'Built {len(made)} pages, {len(projects)} projects.')
+print(f'Built {len(made)} pages, {len(real)} projects, {total} photos.')
 for x in dict.fromkeys(problems): print(' -', x)
 if [x for x in problems if not x.startswith('NOTE')]: sys.exit('Fix these before publishing.')
 
