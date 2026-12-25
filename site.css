@@ -144,3 +144,6 @@ section.bleed,section.band{margin-top:84px}.bleed+.bleed{margin-top:20px!importa
 @media(max-width:1100px){.extra ul{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.small{padding-top:92px;padding-bottom:20px}.three{grid-template-columns:1fr;gap:44px}.three .pic{aspect-ratio:16/10}.three .more{flex-direction:row}.extra{padding-top:64px;padding-bottom:76px}}
 @media(max-width:640px){.extra ul{grid-template-columns:1fr;gap:16px}.extra a{grid-template-columns:96px 1fr}}
+
+/* Home: We're Proview, centered */
+.we .wrap{display:block;max-width:760px;text-align:center}.we h2+div{margin-top:20px}.we p{text-wrap:balance}
