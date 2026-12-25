@@ -359,7 +359,7 @@ for i, s in enumerate(H['slides']):
 # different pictures from the project cards above them, so nothing shows twice
 OFFER = {'photo': pic('img/photos/food/04-restaurant-dining-room-with-hanging-lights.jpg', 'Restaurant dining room with hanging lights', THIRD),
          'web': card_art(by['thoroughgene-massage'], THIRD),
-         'brand': f'<div class="pic whole mid3" style="background:#000">{img("img/work/repass-story.jpg", "Repass Connect loyalty card on three phones", sizes=THIRD)}</div>'}
+         'brand': f'<div class="pic cut tight" style="background:#e6e2fa">{img("img/work/repass-three.webp", "Three loyalty cards made with Repass Connect", sizes=THIRD)}</div>'}
 offer = ''.join(f'<div class="serv"><a href="/services/{slug}" tabindex="-1" aria-hidden="true">{OFFER[k]}</a><h3>{name}</h3><p>{e(sv[slug]["line"])}</p><div class="more"><button class="btn" type="button" data-start="{k}">Get a quote</button><a class="go" href="/services/{slug}" aria-label="Learn more about {name.lower()}">Learn more</a></div></div>' for k, slug, name, _ in MAIN)
 quotes = load('quotes.json')
 quote = ''.join(f'<section class="quote"><div class="wrap"><p>“{e(q["words"])}”</p><small>{e(q["name"])}, {e(q["business"])}</small></div></section>' for q in quotes[:1])

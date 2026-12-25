@@ -21,7 +21,7 @@
     {
       "project": "repass-connect",
       "label": "Repass Connect, loyalty cards and branding",
-      "background": "#0a0a0f",
+      "background": "linear-gradient(135deg,#3322b8,#5b4bec 55%,#a996ff)",
       "shape": "ink",
       "product": "img/work/repass-cards.webp"
     },

@@ -15,7 +15,7 @@
   "opening": {
     "style": "product",
     "image": "img/work/repass-cards.webp",
-    "background": "#0a0a0f"
+    "background": "linear-gradient(135deg,#3322b8,#5b4bec 55%,#a996ff)"
   },
   "links": [
     [
@@ -66,8 +66,8 @@
       ],
       "icon": "img/brand/repass-mark.png",
       "in_use": {
-        "image": "img/work/repass.jpg",
-        "alt": "Repass Connect loyalty cards on a phone"
+        "image": "img/work/repass-three.webp",
+        "alt": "Three loyalty cards made with Repass Connect"
       }
     },
     {
@@ -92,8 +92,8 @@
     }
   ],
   "card": {
-    "style": "whole",
-    "image": "img/work/repass.jpg",
-    "background": "#f5f5f7"
+    "style": "product",
+    "image": "img/work/repass-cards.webp",
+    "background": "linear-gradient(135deg,#3322b8,#5b4bec 55%,#a996ff)"
   }
 }
