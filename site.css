@@ -187,3 +187,7 @@ section.bleed,section.band{margin-top:84px}.bleed+.bleed{margin-top:20px!importa
 .next{margin-top:0;padding-top:72px;padding-bottom:88px}.state+.next{margin-top:24px}.next .big{padding:0}.next span{display:block;margin-bottom:14px}.next .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}.next .go{flex:none}
 :not(.state)+.next{margin-top:96px}
 @media(max-width:860px){.next{padding-top:56px;padding-bottom:64px}.next .wrap{flex-direction:column;align-items:flex-start;gap:22px}:not(.state)+.next{margin-top:64px}.state+.next{margin-top:0}}
+/* Branding page: the stationery scene fills its half */
+.logos div:has(img[src*=solrise-branding]){position:relative;overflow:hidden}.logos img[src*=solrise-branding]{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+@media(min-width:861px){.logos:has(img[src*=solrise-branding]) div{height:min(64vh,37.5vw)}}
+@media(max-width:860px){.logos div:has(img[src*=solrise-branding]){height:75vw}}

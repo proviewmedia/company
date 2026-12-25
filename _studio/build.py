@@ -309,7 +309,7 @@ for s in services:
     page('services/' + s['slug'], s['title'], s['description'], b, solid=True)
 PICS = {'photo': pic('img/photos/food/01-chef-plating-a-dish-on-wood.jpg', 'Chef plating a dish on wood', THIRD),
         'web': pic('img/work/dardanos.jpg', 'Dardano’s Shoes store on a laptop', THIRD),
-        'brand': card_art(by['solrise'], THIRD)}
+        'brand': pic('img/work/solrise-branding.webp', 'Solrise branding on a letterhead, notebook, cards, and app icon', THIRD)}
 # small picture beside each other service
 THUMB = {'aerial': 'img/hero-2.jpg', 'video': 'img/work/poolside-adventures/01-tower-in-pool.jpg', 'portraits': 'img/photos/portraits/01-professional-portrait-in-an-office.jpg',
          '3d-scenes': 'img/work/lennar-centennial-heights/04-rows-and-common-area.jpg', '360-tours': 'img/photos/property/10-white-kitchen-open-to-a-living-room.jpg',
@@ -367,7 +367,7 @@ for i, s in enumerate(H['slides']):
 # different pictures from the project cards above them, so nothing shows twice
 OFFER = {'photo': pic('img/photos/food/04-restaurant-dining-room-with-hanging-lights.jpg', 'Restaurant dining room with hanging lights', THIRD),
          'web': card_art(by['thoroughgene-massage'], THIRD),
-         'brand': f'<div class="pic cut tight" style="background:#e6e2fa">{img("img/work/repass-three.webp", "Three loyalty cards made with Repass Connect", sizes=THIRD)}</div>'}
+         'brand': pic('img/work/solrise-branding.webp', 'Solrise branding on a letterhead, notebook, cards, and app icon', THIRD)}
 offer = ''.join(f'<div class="serv"><a href="/services/{slug}" tabindex="-1" aria-hidden="true">{OFFER[k]}</a><h3>{name}</h3><p>{e(sv[slug]["line"])}</p><div class="more"><button class="btn" type="button" data-start="{k}">Get a quote</button><a class="go" href="/services/{slug}" aria-label="Learn more about {name.lower()}">Learn more</a></div></div>' for k, slug, name, _ in MAIN)
 quotes = load('quotes.json')
 quote = ''.join(f'<section class="quote"><div class="wrap"><p>“{e(q["words"])}”</p><small>{e(q["name"])}, {e(q["business"])}</small></div></section>' for q in quotes[:1])
