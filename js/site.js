@@ -4,3 +4,5 @@ const bg=$('.burger'),menu=o=>{nav.classList.toggle('open',o);bg.setAttribute('a
 $$('.film').forEach(f=>f.querySelector('.play').onclick=()=>{const p=f.querySelector('.pic');p.innerHTML=`<iframe src="${esc(f.dataset.src)}" title="${esc(f.dataset.title)}" allow="autoplay; encrypted-media; fullscreen; gyroscope; accelerometer; xr-spatial-tracking; picture-in-picture" allowfullscreen></iframe>`;p.firstChild.focus()});
 /* Old links that end in .html show the short address */
 {const p=location.pathname,c=p.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'');if(c!==p)history.replaceState(null,'',c+location.search+location.hash)}
+/* Videos: a big play button, then the normal controls */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;const v=b.parentNode.querySelector('video');v.controls=true;b.hidden=true;v.focus();v.play().catch(()=>{});v.onended=()=>{v.controls=false;v.load();b.hidden=false}});

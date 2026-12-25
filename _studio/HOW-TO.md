@@ -45,3 +45,4 @@ Only real quotes, with permission. The first one shows on the home page.
 - Industries: `industries.json`
 - Look and feel, every page: `site.css`
 - Keep Solrise and Repass Connect apart: never next to each other on any page.
+- `video` block: `file` (an .mp4 in `video/`, keep it under about 15 MB), `poster` (the still shown first), `title`.

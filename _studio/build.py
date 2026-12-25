@@ -154,6 +154,9 @@ def board(b):
 def credit(b):
     t, u = b['link']
     return f'<p class="wrap credit">{e(b["text"])} <a href="{e(u)}">{e(t)}</a>{e(b.get("after", ""))}</p>'
+def video(b):
+    if not (R / b['file']).exists(): problems.append(f'Video not found: {b["file"]}'); return ''
+    return f'<section class="wrap watch"><div class="vid"><video src="/{b["file"]}" poster="/{b["poster"]}" preload="none" playsinline width="1920" height="1080" aria-label="{e(b["title"])}"></video><button type="button" data-play aria-label="Play {e(b["title"])}">{svg('<path d="M8 5l11 7-11 7z" fill="currentColor"/>')}<span>Watch the video</span></button></div></section>'
 BLOCKS = {
     'statement': lambda b: f'<section class="wrap state"><p>{e(b["text"])}</p></section>',
     'full': lambda b: f'<section class="bleed">{img(b["image"], b["alt"], sizes=FULL)}</section>',
@@ -161,7 +164,7 @@ BLOCKS = {
     'pair': lambda b: '<section class="wrap pair">' + ''.join(pic(i, a) for i, a in b['items']) + '</section>',
     'facts': lambda b: facts(b['items']),
     'numbers': lambda b: '<section class="wrap nums">' + ''.join(f'<div><b>{e(n)}</b><p>{e(t)}</p></div>' for n, t in b['items']) + '</section>',
-    'films': films, 'brand-board': board, 'credit': credit,
+    'video': video, 'films': films, 'brand-board': board, 'credit': credit,
     'logos': lambda b: '<section class="logos">' + ''.join(f'<div style="background:{c}">{img(i, a)}</div>' for i, a, c in b['items']) + '</section>',
     'screen': lambda b: f'<section class="dark"><div class="wrap"><h2>{e(b["title"])}</h2><p class="lead">{e(b["text"])}</p><div class="screen">{img(b["image"], b["alt"])}</div></div></section>',
     'loyalty-card': lambda b: '<section class="dark"><div class="wrap try"><div><h2>Try it.</h2><p class="lead">Ring up a sale and the card stamps itself.</p><div class="shops" id="shops" role="group" aria-label="Sample shop"></div><button class="btn" type="button" id="sale">Ring up a sale</button></div><div class="pass" id="pass"></div></div></section>',

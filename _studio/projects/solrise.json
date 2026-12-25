@@ -47,6 +47,12 @@
   ],
   "blocks": [
     {
+      "type": "video",
+      "file": "video/solrise.mp4",
+      "poster": "img/work/solrise-video.jpg",
+      "title": "the Solrise video"
+    },
+    {
       "type": "statement",
       "text": "A sunrise you can recognize at the size of a fingernail."
     },
