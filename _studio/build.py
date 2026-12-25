@@ -284,16 +284,25 @@ for s in services:
     if s.get('questions'): b += '<section class="wrap rel"><h2>Questions.</h2><div class="faq">' + ''.join(f'<details><summary>{e(q)}<i></i></summary><p>{e(a)}</p></details>' for q, a in s['questions']) + '</div></section>'
     b += f'<section class="wrap also"><h2>More services.</h2><ul>{others}</ul></section>' + CTA
     page('services/' + s['slug'], s['title'], s['description'], b, solid=True)
-PICS = {'photo': pic('img/photos/food/01-chef-plating-a-dish-on-wood.jpg', 'Chef plating a dish on wood', '(max-width:860px) 100vw, 58vw'),
-        'web': pic('img/work/dardanos.jpg', 'Dardano’s Shoes store on a laptop', '(max-width:860px) 100vw, 58vw'),
+THIRD = '(max-width:860px) 100vw, 33vw'
+PICS = {'photo': pic('img/photos/food/01-chef-plating-a-dish-on-wood.jpg', 'Chef plating a dish on wood', THIRD),
+        'web': pic('img/work/dardanos.jpg', 'Dardano’s Shoes store on a laptop', THIRD),
         'brand': f'<div class="pic mark" style="background:{by["solrise"]["opening"]["background"]}">{img("img/brand/solrise-logo-white.svg", "Solrise logo")}</div>'}
+# small picture beside each other service
+THUMB = {'aerial': 'img/hero-2.jpg', 'video': 'img/work/poolside-adventures/01-tower-in-pool.jpg', 'portraits': 'img/photos/portraits/01-professional-portrait-in-an-office.jpg',
+         '3d-scenes': 'img/work/lennar-centennial-heights/04-rows-and-common-area.jpg', '360-tours': 'img/photos/property/10-white-kitchen-open-to-a-living-room.jpg',
+         'construction-documentation': 'img/card-property.jpg', 'custom-software': 'img/work/repass.jpg', 'digital-products': 'img/work/solrise-hero.jpg', 'print': 'img/inq-logo-white.png'}
 hub = ''
 for k, slug, name, start in MAIN:
     s = sv[slug]
-    hub += f'<section class="serv wrap" id="{k}"><a href="/services/{slug}" tabindex="-1" aria-hidden="true">{PICS[k]}</a><div><h2>{name}</h2><p class="lead">{e(s["line"])}</p><p class="from">From around {e(s["price"])}</p><div class="more"><a class="btn" href="/contact?service={k}">Get a quote</a><a class="go" href="/services/{slug}" aria-label="Learn more about {name.lower()}">Learn more</a></div></div></section>'
-rest = ''.join(f'<li><a href="/services/{s["slug"]}">{e(s["name"])}</a></li>' for s in services if s['slug'] not in {m[1] for m in MAIN})
+    hub += f'<section class="serv" id="{k}"><a href="/services/{slug}" tabindex="-1" aria-hidden="true">{PICS[k]}</a><h2>{name}</h2><p>{e(s["line"])}</p><p class="from">From around {e(s["price"])}</p><div class="more"><a class="btn" href="/contact?service={k}">Get a quote</a><a class="go" href="/services/{slug}" aria-label="Learn more about {name.lower()}">Learn more</a></div></section>'
+rest = ''
+for s in services:
+    if s['slug'] in {m[1] for m in MAIN}: continue
+    if s['slug'] not in THUMB: problems.append(f'build.py: add a small picture for {s["slug"]} to THUMB'); continue
+    rest += f'<li><a href="/services/{s["slug"]}"><div class="pic{" dk" if s["slug"] == "print" else ""}">{img(THUMB[s["slug"]], sizes="112px")}</div><div><h3>{e(s["name"])}</h3><p>{e(s["line"])}</p></div></a></li>'
 page('services/', 'Services | Proview Studio', 'Photography, websites, and branding from one team, plus video, aerial, 3D, and custom software.',
-     f'<section class="top wrap"><h1>What we do.</h1></section>{hub}<section class="wrap extra"><h2>We also do</h2><ul>{rest}</ul></section>' + CTA, solid=True)
+     f'<section class="top wrap small"><h1>What we do.</h1></section><div class="wrap three">{hub}</div><section class="wrap extra"><h2>We also do</h2><ul>{rest}</ul></section>' + CTA, solid=True)
 moved('services/site-documentation', '/services/construction-documentation')
 
 # ---------- industries ----------
