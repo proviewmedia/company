@@ -5,7 +5,7 @@
   "services": [
     "photo"
   ],
-  "order": 70,
+  "order": 50,
   "home": true,
   "size": "wide",
   "description": "Film, a 3D scene, a 360 tour, and aerial photos of the Norfolk View townhomes.",

@@ -5,7 +5,7 @@
   "services": [
     "web"
   ],
-  "order": 30,
+  "order": 60,
   "home": false,
   "size": "half",
   "description": "A website with online booking for Thoroughgene Massage.",

@@ -220,6 +220,7 @@ def tile(p, wide, home=False):
     if p.get('tiles') and wide:
         art = '<div class="pic sys">' + ''.join(f'<div style="background:{t["background"]}">{img(t["image"], t["alt"], "scr" if t.get("screen") else "")}</div>' for t in p['tiles']) + '</div>'
     elif not wide: art = card_art(p)
+    elif p.get('card', {}).get('style') == 'product': art = card_art(p, FULL)
     else: art = pic(p['cover'], p['cover_alt'], '(max-width:860px) 100vw, 95vw')
     if p.get('cover_focus'): art = art.replace('<img', f'<img style="object-position:{e(p["cover_focus"])}"', 1)
     line, src = (p['home_line'], f'<small>{e(p["home_source"])}</small>') if home and p.get('home_line') else (p['line'], '')
@@ -307,7 +308,7 @@ PICS = {'photo': pic('img/photos/food/01-chef-plating-a-dish-on-wood.jpg', 'Chef
 # small picture beside each other service
 THUMB = {'aerial': 'img/hero-2.jpg', 'video': 'img/work/poolside-adventures/01-tower-in-pool.jpg', 'portraits': 'img/photos/portraits/01-professional-portrait-in-an-office.jpg',
          '3d-scenes': 'img/work/lennar-centennial-heights/04-rows-and-common-area.jpg', '360-tours': 'img/photos/property/10-white-kitchen-open-to-a-living-room.jpg',
-         'construction-documentation': 'img/card-property.jpg', 'custom-software': 'img/work/repass.jpg', 'digital-products': 'img/work/solrise-hero.jpg', 'print': 'img/inq-logo-white.png'}
+         'construction-documentation': 'img/card-property.jpg', 'custom-software': 'img/work/marcavo.jpg', 'digital-products': 'img/work/solrise-hero.jpg', 'print': 'img/inq-logo-white.png'}
 hub = ''
 for k, slug, name, start in MAIN:
     s = sv[slug]

@@ -44,3 +44,4 @@ Only real quotes, with permission. The first one shows on the home page.
 - Home headline and slideshow: `home.json` (one restaurant, one building, one business, no run of aerials; `focus` picks what stays in view on phones)
 - Industries: `industries.json`
 - Look and feel, every page: `site.css`
+- Keep Solrise and Repass Connect apart: never next to each other on any page.

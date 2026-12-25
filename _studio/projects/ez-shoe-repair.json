@@ -5,7 +5,7 @@
   "services": [
     "web"
   ],
-  "order": 60,
+  "order": 70,
   "home": false,
   "size": "half",
   "description": "EZ Shoe Repair, a visual checkout for mail-in shoe repair.",

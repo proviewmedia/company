@@ -341,7 +341,6 @@
     "price": "$12,000",
     "price_for": "for a small tool or app",
     "projects": [
-      "solrise",
       "repass-connect"
     ],
     "questions": [
@@ -427,8 +426,8 @@
     "price": "$3,500",
     "price_for": "for a logo and full identity",
     "projects": [
-      "solrise",
-      "repass-connect"
+      "repass-connect",
+      "intruity"
     ],
     "questions": [
       [
@@ -454,9 +453,9 @@
             "linear-gradient(135deg,#133bcb,#3e8df2 62%,#69bff4)"
           ],
           [
-            "img/brand/repass-connect-logo.svg",
-            "Repass Connect logo",
-            "#0a0a0f"
+            "img/work/solrise-phones.webp",
+            "Solrise app on three phones",
+            "#fff0e2"
           ]
         ]
       }

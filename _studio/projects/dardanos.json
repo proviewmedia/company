@@ -5,7 +5,7 @@
   "services": [
     "web"
   ],
-  "order": 20,
+  "order": 40,
   "home": true,
   "size": "half",
   "home_line": "$106K in online profit within six months.",
