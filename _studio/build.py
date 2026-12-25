@@ -336,12 +336,14 @@ page('industries/', 'Industries | Proview Studio', 'Photography, websites, and b
 # ---------- about, contact, legal, 404 ----------
 team = load('team.json')
 people = '<section class="wrap rel"><h2>The team.</h2><div class="team">' + ''.join(f'<div>{pic(t["photo"], t["name"])}<h3>{e(t["name"])}</h3><p>{e(t["role"])}</p></div>' for t in team) + '</div></section>' if team else ''
+BRING = [('photo', pic('img/photos/food/02-salmon-plated-with-a-glass-of-wine.jpg', 'Salmon plated with a glass of wine', THIRD), 'Photographers', 'Food, people, and property.'),
+         ('design', card_art(by['solrise'], THIRD), 'Designers', 'Logos, websites, print, and apps.'),
+         ('air', pic('img/hero-2.jpg', 'Golf course and clubhouse from the air', THIRD), 'FAA certified', 'Licensed to fly, airspace cleared first.')]
 page('about', 'About | Proview Studio', 'Proview Studio is a photography, web, and branding team based in Bryan, Texas, working across the state.',
-     f'<section class="case photo">{img("img/work/lennar-centennial-heights/03-mountain-view.jpg", cls="cover", sizes=FULL, eager=True)}<div class="ctitle"><h1>We’re Proview.</h1><p>We photograph it, design it, and build it.</p></div></section>'
-     + BLOCKS['statement']({'text': 'We started in 2017 so businesses could get their photos, website, and branding from one team that sees the whole picture.'})
-     + facts([['Photographers', 'On the ground and in the air.'], ['Designers', 'Logos, print, and years of product design for legal, healthcare, fitness, and logistics.'], ['FAA certified', 'Part 107 remote pilot, airspace cleared before we fly.']])
-     + people + '<section class="wrap places"><p class="lead">Based in Bryan, Texas. Working in</p><ul>' + ''.join(f'<li>{c}</li>' for c in CITIES) + '</ul></section>'
-     + f'<section class="inq"><div class="wrap">{img("img/inq-logo-white.png", "The INQ Press")}<div><h2>Need it printed?</h2><p class="lead">Shirts, hats, signs, and prints come from our sister shop.</p><a class="btn" href="https://www.theinqpress.com">Visit The INQ Press</a></div></div></section>' + CTA)
+     f'<section class="top wrap small"><h1>We’re Proview.</h1></section><section class="wrap story">{pic("img/photos/business/05-busy-restaurant-dining-room.jpg", "Busy restaurant dining room", HALF)}<div><h2>One team for the whole picture.</h2><p>We started in 2017 so businesses could get their photos, website, and branding in one place.</p><p>We photograph it, design it, and build it, so everything matches.</p><div class="more"><a class="btn" href="/contact">Start a project</a><a class="go" href="/work/">See the work</a></div></div></section>'
+     + '<section class="wrap bring"><h2>What we bring.</h2><div class="three">' + ''.join(f'<div class="serv">{a}<h3>{n}</h3><p>{l}</p></div>' for _, a, n, l in BRING) + '</div></section>'
+     + people + '<section class="wrap where"><div><h2>Based in Bryan, Texas.</h2><p>We also work in these cities.</p></div><ul>' + ''.join(f'<li>{c}</li>' for c in CITIES) + '</ul></section>'
+     + f'<section class="wrap"><div class="press">{img("img/inq-logo-white.png", "The INQ Press")}<div><h2>Need it printed?</h2><p>Shirts, hats, signs, and prints come from our sister shop.</p></div><a class="btn" href="https://www.theinqpress.com">Visit The INQ Press</a></div></section>' + CTA, solid=True)
 LD = '\n<script type="application/ld+json">\n' + json.dumps(load('business.json'), indent=1, ensure_ascii=False) + '\n</script>'
 page('contact', 'Contact | Proview Studio', 'Start a project with Proview Studio. Same business day reply.',
      f'<section class="top wrap slim"><h1 class="mid">Let’s talk.</h1><p class="lead">{CALL.format("Call us")}</p></section>' + BOOK, solid=True, scripts=('book',), ld=LD)
