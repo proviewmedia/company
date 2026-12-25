@@ -221,12 +221,18 @@ def rows(fs, want=3.0):
     cut, j = [], len(a)
     while j: cut.append((best[j][1], j)); j = best[j][1]
     return [list(zip(fs[i:j], a[i:j])) for i, j in reversed(cut)]
-def gallery(k):
-    out = ''; tall = [f for f in shots_in[k] if (lambda s: s[0] / s[1])(size(f)) <= 1.2]
+def gallery(k, fs=None, link=False, want=3.0):
+    fs = fs or shots_in[k]
+    out = ''; tall = [f for f in fs if (lambda s: s[0] / s[1])(size(f)) <= 1.2]
     solo = tall[-1] if len(tall) % 2 else None  # on phones, a vertical photo with no partner fills the row
-    for row in rows(shots_in[k]):
+    for row in rows(fs, want):
         s = sum(x for _, x in row)
-        out += '<div class="grow">' + ''.join(f'<button type="button" class="shot{" land" if x > 1.2 else " solo" if f == solo else ""}" style="flex:{x:.4f} 1 0;aspect-ratio:{x:.4f}" aria-label="Open photo: {e(alt_of(f))}">{img(str(f.relative_to(R)), alt_of(f), sizes=f"(max-width:860px) {100 if x > 1.2 else 50}vw, {x / s * 95:.0f}vw")}</button>' for f, x in row) + '</div>'
+        out += '<div class="grow">'
+        for f, x in row:
+            c = 'shot' + (' land' if x > 1.2 else ' solo' if f == solo else ''); st = f'style="flex:{x:.4f} 1 0;aspect-ratio:{x:.4f}"'
+            im = img(str(f.relative_to(R)), alt_of(f), sizes=f'(max-width:860px) {100 if x > 1.2 else 50}vw, {x / s * 95:.0f}vw')
+            out += f'<a class="{c}" {st} href="/work/photography?show={f.parent.name}">{im}</a>' if link else f'<button type="button" class="{c}" {st} aria-label="Open photo: {e(alt_of(f))}">{im}</button>'
+        out += '</div>'
     return out
 def photo_tile():
     pick = [next(f for f in shots_in[g.split('/')[0]] if f.stem.startswith(g.split('/')[1])) for g in GAL['tile']]
@@ -273,21 +279,21 @@ for s in services:
     b += f'<section class="wrap"><div class="price"><div><p>Projects start around</p><strong>{e(s["price"])}</strong><p>{e(s["price_for"])}</p></div><div><p>That is a ballpark. Every project is different, so tell us about yours and we will send you a quote.</p><a class="btn" href="/contact?service={s["form"]}">Get a quote</a></div></div></section>'
     if s['slug'] in ('commercial-photography', 'portraits') and total:
         g = 'portraits' if s['slug'] == 'portraits' else 'food'
-        b += f'<section class="wrap shots"><h2>From the gallery.</h2>{gallery(g) if g == "portraits" else "".join(gallery(g).partition(chr(60) + "/div>")[:2])}<a class="go" href="/work/photography">See all {total} photos</a></section>'
+        b += f'<section class="wrap shots"><h2>From the gallery.</h2>{gallery(g, link=True) if g == "portraits" else gallery(g, shots_in[g][:3], True)}<a class="go" href="/work/photography">See all {total} photos</a></section>'
     if rel: b += f'<section class="wrap rel"><h2>See it in use.</h2>{grid([{**p, "size": "half"} for p in rel])}</section>'
     if s.get('questions'): b += '<section class="wrap rel"><h2>Questions.</h2><div class="faq">' + ''.join(f'<details><summary>{e(q)}<i></i></summary><p>{e(a)}</p></details>' for q, a in s['questions']) + '</div></section>'
     b += f'<section class="wrap also"><h2>More services.</h2><ul>{others}</ul></section>' + CTA
     page('services/' + s['slug'], s['title'], s['description'], b, solid=True)
-hub = ''; see = f'<a class="go" href="/work/photography">See all {total} photos</a>' if total else ''
-shots = {'photo': [('img/work/poolside-adventures/01-tower-in-pool.jpg', 'Climbing tower in a pool'), ('img/work/lennar-centennial-heights/06-front-elevation.jpg', 'Front of a townhome')],
-         'web': [('img/work/ez-shoe-repair.jpg', 'EZ Shoe Repair on a laptop'), ('img/work/thoroughgene.jpg', 'Thoroughgene Massage website')], 'brand': []}
+PICS = {'photo': pic('img/photos/food/01-chef-plating-a-dish-on-wood.jpg', 'Chef plating a dish on wood', '(max-width:860px) 100vw, 58vw'),
+        'web': pic('img/work/dardanos.jpg', 'Dardano’s Shoes store on a laptop', '(max-width:860px) 100vw, 58vw'),
+        'brand': f'<div class="pic mark" style="background:{by["solrise"]["opening"]["background"]}">{img("img/brand/solrise-logo-white.svg", "Solrise logo")}</div>'}
+hub = ''
 for k, slug, name, start in MAIN:
     s = sv[slug]
-    row = BLOCKS['pair']({'items': shots[k]}) if shots[k] else ''
-    hub += f'<section class="serv" id="{k}"><div class="wrap"><h2>{name}.</h2><p class="lead">{e(s["line"])}</p></div>{blocks(s["blocks"], slug)}{row}{facts(s["facts"], "list")}<div class="wrap more"><a class="btn" href="/contact?service={k}">Start with {start}</a><a class="go" href="/services/{slug}">More about {name.lower()}</a>{see if k == "photo" else ""}</div></section>'
-rest = ''.join(f'<li><a href="/services/{s["slug"]}">{e(s["name"])}{NX}</a></li>' for s in services if s['slug'] not in {m[1] for m in MAIN})
+    hub += f'<section class="serv wrap" id="{k}"><a href="/services/{slug}" tabindex="-1" aria-hidden="true">{PICS[k]}</a><div><h2>{name}</h2><p class="lead">{e(s["line"])}</p><p class="from">From around {e(s["price"])}</p><div class="more"><a class="btn" href="/contact?service={k}">Get a quote</a><a class="go" href="/services/{slug}" aria-label="Learn more about {name.lower()}">Learn more</a></div></div></section>'
+rest = ''.join(f'<li><a href="/services/{s["slug"]}">{e(s["name"])}</a></li>' for s in services if s['slug'] not in {m[1] for m in MAIN})
 page('services/', 'Services | Proview Studio', 'Photography, websites, and branding from one team, plus video, aerial, 3D, and custom software.',
-     '<section class="top wrap"><h1>What we do.</h1></section><nav class="wrap jump" aria-label="On this page">' + ''.join(f'<a href="#{k}">{n}.</a>' for k, _, n, _ in MAIN) + f'</nav>{hub}<section class="wrap also"><h2>Also from us.</h2><ul>{rest}</ul></section>' + CTA, solid=True)
+     f'<section class="top wrap"><h1>What we do.</h1></section>{hub}<section class="wrap extra"><h2>We also do</h2><ul>{rest}</ul></section>' + CTA, solid=True)
 moved('services/site-documentation', '/services/construction-documentation')
 
 # ---------- industries ----------
