@@ -41,6 +41,7 @@ jobs:
           check "Peelr game"      "https://www.playpeelr.com/play"            "PEELR"
           check "Proview Studio"  "https://www.proviewstudio.com/"            "Proview"
           check "Portfolio"       "https://www.melvinmorales.com/"            "Melvin"
+          check "Vistas exhibit"  "https://vistasexhibit.com/"                "Vistas"
           check "Solrise site"    "https://solriseweather.app/"               "Solrise"
           check "Solrise backend" "https://firstlight-backend.vercel.app/api/radar-frames?layer=precip" "times"
           exit $failed
