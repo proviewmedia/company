@@ -19,6 +19,12 @@ local links and images, missing titles, descriptions, `lang` and image alt text,
 JSON-LD, and sitemap entries without a page. GitHub Actions runs it on every pull request
 and push to main.
 
+## Uptime checks
+
+`.github/workflows/uptime.yml` requests every live site (Repass, Peelr, this site, the
+portfolio, the Solrise site and backend) every 30 minutes. A failed run means a site is
+down, and GitHub emails you about it. Run it by hand from the Actions tab.
+
 ## Deploying and undoing
 
 GitHub Pages serves `main` at the custom domain in `CNAME`; a push is live in about a

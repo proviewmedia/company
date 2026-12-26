@@ -1,0 +1,46 @@
+# Free uptime check for every live site and the Solrise backend, using GitHub
+# Actions on this public repo (no extra service). Runs every 30 minutes. If a
+# site doesn't answer with a normal page, the run fails and GitHub emails the
+# account that owns the workflow (Settings, Notifications, Actions on GitHub
+# controls those emails). Read only: it just requests each page.
+name: Uptime
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check each site
+        run: |
+          failed=0
+          check() {
+            name="$1"; url="$2"; expect="$3"
+            body=$(mktemp)
+            code=$(curl -sS -L -o "$body" -w '%{http_code}' --max-time 20 \
+              -A "proview-uptime-check" "$url" || echo "000")
+            if [ "$code" != "200" ]; then
+              echo "::error::$name answered $code ($url)"; failed=1
+            elif [ -n "$expect" ] && ! grep -q "$expect" "$body"; then
+              echo "::error::$name loaded but is missing \"$expect\" ($url)"; failed=1
+            else
+              echo "ok  $name ($code)"
+            fi
+            rm -f "$body"
+          }
+          check "Repass"          "https://repassconnect.com/"                "Repass"
+          check "Repass sitemap"  "https://repassconnect.com/sitemap.xml"     "<urlset"
+          check "Peelr"           "https://www.playpeelr.com/"                "Peelr"
+          check "Peelr game"      "https://www.playpeelr.com/play"            "PEELR"
+          check "Proview Studio"  "https://www.proviewstudio.com/"            "Proview"
+          check "Portfolio"       "https://www.melvinmorales.com/"            "Melvin"
+          check "Solrise site"    "https://solriseweather.app/"               "Solrise"
+          check "Solrise backend" "https://firstlight-backend.vercel.app/api/radar-frames?layer=precip" "times"
+          exit $failed
