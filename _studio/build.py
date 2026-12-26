@@ -326,8 +326,10 @@ for s in services:
     if s['slug'] in {m[1] for m in MAIN}: continue
     if s['slug'] not in THUMB: problems.append(f'build.py: add a small picture for {s["slug"]} to THUMB'); continue
     rest += f'<li><a href="/services/{s["slug"]}"><div class="pic{" dk" if s["slug"] == "print" else ""}">{img(THUMB[s["slug"]], sizes="112px")}</div><div><h3>{e(s["name"])}</h3><p>{e(s["line"])}</p></div></a></li>'
+# The INQ Press banner, shown on Services and About.
+PRESS = f'<section class="wrap"><div class="press">{img("img/inq-logo-white.png", "The INQ Press")}<div><h2>Need it printed?</h2><p>Shirts, hats, signs, and prints come from our sister shop.</p></div><a class="btn" href="https://www.theinqpress.com">Visit The INQ Press</a></div></section>'
 page('services/', 'Services | Proview Studio', 'Photography, websites, and branding from one team, plus video, aerial, 3D, and custom software.',
-     f'<section class="top wrap small"><h1>What we do.</h1></section><div class="wrap three">{hub}</div><section class="wrap extra"><h2>We also do</h2><ul>{rest}</ul></section>' + CTA, solid=True)
+     f'<section class="top wrap small"><h1>What we do.</h1></section><div class="wrap three">{hub}</div><section class="wrap extra"><h2>We also do</h2><ul>{rest}</ul></section>' + PRESS + CTA, solid=True)
 moved('services/site-documentation', '/services/construction-documentation')
 
 # ---------- industries ----------
@@ -351,7 +353,7 @@ page('about', 'About | Proview Studio', 'Proview Studio is a photography, web, a
      f'<section class="top wrap small"><h1>We’re Proview.</h1></section><section class="wrap story">{pic("img/photos/business/05-busy-restaurant-dining-room.jpg", "Busy restaurant dining room", HALF)}<div><h2>One team for the whole picture.</h2><p>We started in 2017 so businesses could get their photos, website, and branding in one place.</p><p>We photograph it, design it, and build it, so everything matches.</p><div class="more"><a class="btn" href="/contact">Start a project</a><a class="go" href="/work/">See the work</a></div></div></section>'
      + '<section class="wrap bring"><h2>What we bring.</h2><div class="three">' + ''.join(f'<div class="serv">{a}<h3>{n}</h3><p>{l}</p></div>' for _, a, n, l in BRING) + '</div></section>'
      + people + '<section class="wrap where"><div><h2>Based in Bryan, Texas.</h2><p>We also work in these cities.</p></div><ul>' + ''.join(f'<li>{c}</li>' for c in CITIES) + '</ul></section>'
-     + f'<section class="wrap"><div class="press">{img("img/inq-logo-white.png", "The INQ Press")}<div><h2>Need it printed?</h2><p>Shirts, hats, signs, and prints come from our sister shop.</p></div><a class="btn" href="https://www.theinqpress.com">Visit The INQ Press</a></div></section>' + CTA, solid=True)
+     + PRESS + CTA, solid=True)
 LD = '\n<script type="application/ld+json">\n' + json.dumps(load('business.json'), indent=1, ensure_ascii=False) + '\n</script>'
 page('contact', 'Contact | Proview Studio', 'Start a project with Proview Studio. Same business day reply.',
      f'<section class="top wrap slim"><h1 class="mid">Let’s talk.</h1><p class="lead">{CALL.format("Call us")}</p></section>' + BOOK, solid=True, scripts=('book',), ld=LD)
