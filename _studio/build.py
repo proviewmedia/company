@@ -328,8 +328,10 @@ for s in services:
     rest += f'<li><a href="/services/{s["slug"]}"><div class="pic{" dk" if s["slug"] == "print" else ""}">{img(THUMB[s["slug"]], sizes="112px")}</div><div><h3>{e(s["name"])}</h3><p>{e(s["line"])}</p></div></a></li>'
 # The INQ Press banner, shown on Services and About.
 PRESS = f'<section class="wrap"><div class="press">{img("img/inq-logo-white.png", "The INQ Press")}<div><h2>Need it printed?</h2><p>Shirts, hats, signs, and prints come from our sister shop.</p></div><a class="btn" href="https://www.theinqpress.com">Visit The INQ Press</a></div></section>'
+# Repass Connect, our own product. Price comes from repassconnect.com/pricing: change it here when it changes there.
+REPASS = f'<section class="wrap"><div class="press repass"><div><h2>Bring your customers back.</h2><p>Repass Connect is our digital loyalty card. It lives in your customer’s phone, so there’s nothing to stamp or lose.</p><p>First month free, then from $24.99 a month per location.</p><a class="btn" href="https://repassconnect.com">See Repass Connect</a></div>{img("img/work/repass-cards.webp", "Loyalty cards for a coffee shop, a gym, and a flower shop, one of them on a phone")}</div></section>'
 page('services/', 'Services | Proview Studio', 'Photography, websites, and branding from one team, plus video, aerial, 3D, and custom software.',
-     f'<section class="top wrap small"><h1>What we do.</h1></section><div class="wrap three">{hub}</div><section class="wrap extra"><h2>We also do</h2><ul>{rest}</ul></section>' + PRESS + CTA, solid=True)
+     f'<section class="top wrap small"><h1>What we do.</h1></section><div class="wrap three">{hub}</div><section class="wrap extra"><h2>We also do</h2><ul>{rest}</ul></section>' + REPASS + PRESS + CTA, solid=True)
 moved('services/site-documentation', '/services/construction-documentation')
 
 # ---------- industries ----------
