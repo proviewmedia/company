@@ -1,0 +1,51 @@
+{
+  "title": "Photo packages | Proview Studio",
+  "description": "Monthly photo plans and event coverage for local businesses in Bryan, College Station, and across Texas. Pick a plan and book a call in a minute.",
+  "headline": "Fresh photos, every month.",
+  "line": "New photos for your socials, website, and Google listing, on a plan that fits. Pick one and we will call you.",
+  "plans": [
+    {
+      "key": "starter",
+      "name": "Starter",
+      "price": "$300",
+      "per": "a month",
+      "for": "For a cafe, shop, or studio that wants to keep posting.",
+      "includes": ["One shoot a month, up to 90 minutes", "15 edited photos", "Sized for social, web, and Google", "Shot at your place, on your schedule"]
+    },
+    {
+      "key": "growth",
+      "name": "Growth",
+      "price": "$600",
+      "per": "a month",
+      "for": "For a business that posts every week.",
+      "includes": ["Two shoots a month, up to 3 hours in all", "30 edited photos", "Two short vertical videos", "A shot plan each month"],
+      "pick": true
+    },
+    {
+      "key": "full",
+      "name": "Full",
+      "price": "$1,000",
+      "per": "a month",
+      "for": "For a busy spot, a launch, or more than one location.",
+      "includes": ["A shoot every week, up to 6 hours in all", "50 edited photos", "Four short vertical videos", "Aerial photos once a quarter"]
+    }
+  ],
+  "all": "Every plan: use the photos anywhere, for as long as you like. Three months to start, then month to month.",
+  "event": {
+    "name": "Event coverage",
+    "line": "Run clubs, grand openings, launches, and pop ups. Everyone there wants to see their photos.",
+    "price": "From $300",
+    "includes": ["Up to 2 hours on site", "Photos ready to share the next day", "A gallery link for your guests"]
+  },
+  "extras": [
+    ["Aerial", "Photos and video from above, FAA certified.", "/services/aerial"],
+    ["A website refresh", "Put the new photos to work on a faster site.", "/services/websites"],
+    ["Google review cards", "A tap card for the counter that opens your review page.", ""],
+    ["Repass Connect", "A digital loyalty card that brings customers back.", "https://repassconnect.com"]
+  ],
+  "questions": [
+    ["Can I skip a month?", "Yes. Tell us before your shoot and we will move it to next month."],
+    ["Do people have to be in the photos?", "Only if they agree to it."],
+    ["What if I need a one time shoot?", "That works too. Photo projects start around $1,200 for a half day."]
+  ]
+}

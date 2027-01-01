@@ -84,7 +84,7 @@ def page(path, title, desc, body, solid=False, scripts=(), share='img/share.jpg'
     url = f'{SITE}/{path}'
     here = path.split('/')[0]
     cur = lambda k: ' aria-current="page"' if here == k else ''
-    nav = ''.join(f'<a href="{u}"{cur(k)}>{t}</a>' for k, u, t in (('work', '/work/', 'Work'), ('services', '/services/', 'Services'), ('about', '/about', 'About')))
+    nav = ''.join(f'<a href="{u}"{cur(k)}>{t}</a>' for k, u, t in (('work', '/work/', 'Work'), ('services', '/services/', 'Services'), ('packages', '/packages', 'Packages'), ('about', '/about', 'About')))
     cta = '#start' if path in ('', 'contact') else '/contact'
     js = ''.join(f'<script src="/js/{s}.js?v={ver(f"js/{s}.js")}"></script>' for s in ('site', *scripts))
     f.write_text(f'''<!DOCTYPE html>
@@ -117,7 +117,7 @@ def page(path, title, desc, body, solid=False, scripts=(), share='img/share.jpg'
 {body}
 </main>
 <footer class="foot"><div class="wrap"><b>Proview Studio</b>
-<nav class="cols" aria-label="Footer"><div><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about">About</a><a href="/contact">Contact</a></div><div><a href="/services/commercial-photography">Photography</a><a href="/services/websites">Websites</a><a href="/services/brand">Branding</a><a href="/services/custom-software">Custom software</a></div><div><a href="/industries/">Industries</a><a href="https://www.theinqpress.com">The INQ Press</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/accessibility">Accessibility</a></div><div>{CALL.format("Call us")}<a href="mailto:{MAIL}">Email us</a><p>Bryan, Texas</p></div></nav></div></footer>
+<nav class="cols" aria-label="Footer"><div><a href="/work/">Work</a><a href="/services/">Services</a><a href="/packages">Packages</a><a href="/about">About</a><a href="/contact">Contact</a></div><div><a href="/services/commercial-photography">Photography</a><a href="/services/websites">Websites</a><a href="/services/brand">Branding</a><a href="/services/custom-software">Custom software</a></div><div><a href="/industries/">Industries</a><a href="https://www.theinqpress.com">The INQ Press</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/accessibility">Accessibility</a></div><div>{CALL.format("Call us")}<a href="mailto:{MAIL}">Email us</a><p>Bryan, Texas</p></div></nav></div></footer>
 {js}
 </body>
 </html>
@@ -292,6 +292,10 @@ filters = '<div class="filter" role="group" aria-label="Show">' + ''.join(f'<but
 page('work/', 'Work | Proview Studio', 'Selected photography, websites, and branding by Proview Studio.',
      f'<section class="top wrap small"><h1>Our work.</h1>{filters}</section><section class="wrap"><div class="cards">{"".join(map(card, projects))}{nextup}</div><p class="credit" id="count" role="status"></p></section>' + CTA, solid=True, scripts=('work',))
 
+# ---------- monthly photo packages (words and prices in packages.json) ----------
+PK = load('packages.json')
+PLANS = f'<section class="wrap"><div class="press plansband"><div><h2>Photos every month.</h2><p>Monthly photo plans for local businesses start at {e(PK["plans"][0]["price"])} a month.</p></div><a class="btn" href="/packages">See the packages</a></div></section>'
+
 # ---------- services ----------
 services = load('services.json'); sv = {s['slug']: s for s in services}
 MAIN = [('photo', 'commercial-photography', 'Photography', 'photography'), ('web', 'websites', 'Websites', 'a website'), ('brand', 'brand', 'Branding', 'branding')]
@@ -303,6 +307,7 @@ for s in services:
     b = f'<section class="top wrap">{crumb("/services/", "Services")}<h1 class="mid">{e(s["name"])}.</h1><p class="lead">{e(s["line"])}</p><div class="more"><a class="btn" href="/contact?service={s["form"]}">Start a project</a></div></section>'
     b += blocks(s['blocks'], f'services.json, {s["slug"]}') + facts(s['facts'])
     b += f'<section class="wrap"><div class="price"><div><p>Projects start around</p><strong>{e(s["price"])}</strong><p>{e(s["price_for"])}</p></div><div><p>That is a ballpark. Every project is different, so tell us about yours and we will send you a quote.</p><a class="btn" href="/contact?service={s["form"]}">Get a quote</a></div></div></section>'
+    if s['slug'] == 'commercial-photography': b += PLANS
     if s['slug'] in ('commercial-photography', 'portraits') and total:
         g = 'portraits' if s['slug'] == 'portraits' else 'food'
         b += f'<section class="wrap shots"><h2>From the gallery.</h2>{gallery(g, link=True) if g == "portraits" else gallery(g, shots_in[g][:3], True)}<a class="go" href="/work/photography">See all {total} photos</a></section>'
@@ -331,7 +336,7 @@ PRESS = f'<section class="wrap"><div class="press">{img("img/inq-logo-white.png"
 # Repass Connect, our own product. Price comes from repassconnect.com/pricing: change it here when it changes there.
 REPASS = f'<section class="wrap"><div class="press repass"><div><h2>Bring your customers back.</h2><p>Repass Connect is our digital loyalty card. It lives in your customer’s phone, so there’s nothing to stamp or lose.</p><p>First month free, then from $24.99 a month per location.</p><a class="btn" href="https://repassconnect.com">See Repass Connect</a></div>{img("img/work/repass-cards.webp", "Loyalty cards for a coffee shop, a gym, and a flower shop, one of them on a phone")}</div></section>'
 page('services/', 'Services | Proview Studio', 'Photography, websites, and branding from one team, plus video, aerial, 3D, and custom software.',
-     f'<section class="top wrap small"><h1>What we do.</h1></section><div class="wrap three">{hub}</div><section class="wrap extra"><h2>We also do</h2><ul>{rest}</ul></section>' + REPASS + PRESS + CTA, solid=True)
+     f'<section class="top wrap small"><h1>What we do.</h1></section><div class="wrap three">{hub}</div><section class="wrap extra"><h2>We also do</h2><ul>{rest}</ul></section>' + PLANS + REPASS + PRESS + CTA, solid=True)
 moved('services/site-documentation', '/services/construction-documentation')
 
 # ---------- industries ----------
@@ -340,10 +345,25 @@ for d in ind:
     others = ''.join(f'<li><a href="/industries/{o["slug"]}">{e(o["name"])}{NX}</a></li>' for o in ind if o is not d)
     page('industries/' + d['slug'], d['title'], d['description'],
          f'<section class="top wrap">{crumb("/industries/", "Industries")}<h1 class="mid">{e(d["name"])}.</h1><p class="lead">{e(d["line"])}</p><div class="more"><a class="btn" href="/contact">Start a project</a><a class="go" href="/work/">See the work</a></div></section>'
-         + BLOCKS['full']({'image': d['image'], 'alt': d['alt']}) + facts(d['facts']) + f'<section class="wrap also"><h2>More industries.</h2><ul>{others}</ul></section>' + CTA, solid=True, share=d['image'])
+         + BLOCKS['full']({'image': d['image'], 'alt': d['alt']}) + facts(d['facts']) + (PLANS if d['slug'] == 'retail' else '') + f'<section class="wrap also"><h2>More industries.</h2><ul>{others}</ul></section>' + CTA, solid=True, share=d['image'])
 page('industries/', 'Industries | Proview Studio', 'Photography, websites, and branding for six kinds of business.',
      '<section class="top wrap"><h1>Industries.</h1><p class="lead">Six kinds of business we can help.</p></section><section class="wrap"><div class="proj">'
      + ''.join(f'<a href="/industries/{d["slug"]}">{pic(d["image"], d["alt"])}<div class="meta"><div><h2>{e(d["name"])}</h2><p>{e(d["line"])}</p></div></div></a>' for d in ind) + '</div></section>' + CTA, solid=True)
+
+# ---------- packages ----------
+def plan_card(p):
+    inc = ''.join(f'<li>{e(x)}</li>' for x in p['includes'])
+    tag = '<p class="tag">Our pick</p>' if p.get('pick') else ''
+    return f'<div class="plan{" pick" if p.get("pick") else ""}">{tag}<h2>{e(p["name"])}</h2><p class="amt"><strong>{e(p["price"])}</strong> {e(p["per"])}</p><p>{e(p["for"])}</p><ul>{inc}</ul><a class="btn" href="/contact?plan={p["key"]}" aria-label="Book the {e(p["name"])} plan">Book this plan</a></div>'
+ev = PK['event']
+ex = ''.join(f'<li><a href="{e(u)}"><div><h3>{e(n)}</h3><p>{e(l)}</p></div>{NX}</a></li>' if u else f'<li><div><div><h3>{e(n)}</h3><p>{e(l)}</p></div></div></li>' for n, l, u in PK['extras'])
+page('packages', PK['title'], PK['description'],
+     f'<section class="top wrap"><h1 class="mid">{e(PK["headline"])}</h1><p class="lead">{e(PK["line"])}</p></section>'
+     + '<section class="wrap"><div class="plans">' + ''.join(map(plan_card, PK['plans'])) + f'</div><p class="credit">{e(PK["all"])}</p></section>'
+     + f'<section class="wrap"><div class="price"><div><p>{e(ev["name"])}</p><strong>{e(ev["price"])}</strong><p>{e(ev["line"])}</p></div><div><ul class="inc">' + ''.join(f'<li>{e(x)}</li>' for x in ev['includes']) + '</ul><a class="btn" href="/contact?plan=event">Book an event</a></div></div></section>'
+     + f'<section class="wrap also addons"><h2>Add to any plan.</h2><ul>{ex}</ul></section>'
+     + '<section class="wrap rel"><h2>Questions.</h2><div class="faq">' + ''.join(f'<details><summary>{e(q)}<i></i></summary><p>{e(a)}</p></details>' for q, a in PK['questions']) + '</div></section>'
+     + CTA, solid=True, share='img/photos/food/01-chef-plating-a-dish-on-wood.jpg')
 
 # ---------- about, contact, legal, 404 ----------
 team = load('team.json')

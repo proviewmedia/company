@@ -202,3 +202,18 @@ body:has(.hi) .nav .cta{display:none}body:has(.hi) .nav{background:#fff}
 .hilist{padding-top:72px;padding-bottom:88px}.hilist h2{font-size:var(--t-head)}.hilist ul{list-style:none;margin:28px 0 36px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.hilist li a{display:block;text-decoration:none}.hilist .pic{aspect-ratio:4/3;border-radius:22px}.hilist b,.hilist small{display:block}.hilist b{font-size:var(--t-sub);font-weight:600;letter-spacing:-.02em;margin-top:16px}.hilist small{font-size:17px;color:var(--soft)}.hilist li a:hover b{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:860px){.hi{padding:112px 0 40px}.hi .acts{flex-direction:column;margin-top:28px}.hilist{padding-top:40px;padding-bottom:56px}.hilist ul{grid-template-columns:1fr;gap:0;margin:12px 0 24px}.hilist li+li{border-top:1px solid var(--line)}.hilist li a{display:flex;align-items:center;gap:18px;padding:14px 0}.hilist .pic{flex:none;width:112px;border-radius:14px}.hilist b{margin:0}.hilist small{font-size:16px;line-height:1.35;margin-top:3px}.hilist .btn{display:flex;min-height:54px}body:has(.hi) .burger{margin-left:auto}}
 .slim .lead>a{display:inline-flex;align-items:center;min-height:44px}
+.press.plansband{background:var(--pale);color:var(--ink);margin-top:84px}.press.plansband p{color:var(--soft)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.plan{display:flex;flex-direction:column;background:var(--pale);border-radius:28px;padding:40px 36px;border:2px solid transparent}
+.plan.pick{border-color:var(--blue);background:#fff}
+.plan .tag{font-size:15px;font-weight:600;color:var(--blue);margin:0 0 8px}
+.plan h2{font-size:var(--t-head)}
+.plan .amt{margin:14px 0 10px;color:var(--soft);font-size:17px}.plan .amt strong{font-size:var(--t-num);letter-spacing:-.028em;color:var(--ink);font-weight:600}
+.plan>p{font-size:17px;color:var(--soft)}
+.plan ul,.inc{list-style:none;margin:24px 0 0;padding:0;flex:1}
+.plan li,.inc li{position:relative;padding:8px 0 8px 28px;font-size:17px;border-top:1px solid var(--line)}
+.plan li::before,.inc li::before{content:"";position:absolute;left:4px;top:15px;width:11px;height:6px;border:solid var(--blue);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.plan .btn{margin-top:28px;align-self:flex-start}
+.addons li>div{display:flex;justify-content:space-between;align-items:center;min-height:72px}
+.addons h3{font-size:var(--t-sub);font-weight:500}.addons li p{font-size:15px;color:var(--soft);margin-top:2px}.addons li a{padding:12px 0}
+@media(max-width:860px){.plans{grid-template-columns:1fr;gap:16px}.plan{padding:30px 24px;border-radius:22px}.press.plansband{margin-top:64px}}
